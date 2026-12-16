@@ -1,6 +1,6 @@
 /-
   CrossedHeinz/Witnesses.lean
-  Exact integer and rational matrix certificates for Theorems 1-4 (Init-only, zero native_decide).
+  Exact integer and rational matrix certificates for Theorems 1-4 (Init-only, kernel-checked via decide and rfl).
 -/
 import CrossedHeinz.Basic
 
