@@ -135,6 +135,114 @@ def check_asymptotic_rank1_family():
     return out
 
 
+
+
+def check_3x3_compression_W8():
+    U8_q = zf.cayley_so3(Fraction(-3, 1), Fraction(9, 20), Fraction(133, 20))
+    U8 = frac_to_mp(U8_q)
+    ab = [1, 4000, 2000]
+    bb = [1, 3000, 20]
+    A = mp.diag([mp.mpf(x) ** 4 for x in ab])
+    Ap = mp.diag([mp.mpf(x) for x in ab])
+    A1p = mp.diag([mp.mpf(x) ** 3 for x in ab])
+    B = U8 * mp.diag([mp.mpf(x) ** 4 for x in bb]) * U8.T
+    Bp = U8 * mp.diag([mp.mpf(x) for x in bb]) * U8.T
+    B1p = U8 * mp.diag([mp.mpf(x) ** 3 for x in bb]) * U8.T
+    S = A + B
+    C = Ap * B1p + Bp * A1p
+    wS, VS = mp.eigh(S)
+    u3 = VS[:, 0]
+    comp = (u3.T * C * u3)[0, 0]
+    ratio = comp / wS[0]
+    assert abs(comp) > mp.mpf(11524421)
+    assert wS[0] < mp.mpf(3653422)
+    assert abs(ratio) > mp.mpf("3.18")
+    return {
+        "lam_S": [mp.nstr(x, 12) for x in wS],
+        "comp_u3": mp.nstr(comp, 12),
+        "ratio_u3": mp.nstr(ratio, 12),
+    }
+
+
+def check_tilted_plane_and_compression_asymptotics():
+    # 1. Verify n=3 compression blow-up closed-form constant (rho - rho^{max(p, 1-p)}) / (7*rho + 1) at rho=4
+    rho = mp.mpf(4)
+    t = mp.mpf("1e16")
+    delta = 1 / mp.sqrt(t)
+    r = mp.sqrt(1 - delta * delta)
+    c = 1 / mp.sqrt(2)
+    v1 = mp.matrix([delta, r * c, r * c])
+    v2 = mp.matrix([-r * c, (delta - 1) / 2, (delta + 1) / 2])
+    A = mp.diag([0, rho * t, t])
+    B = t * (v1 * v1.T) + (v2 * v2.T)
+    S = A + B
+    wS, VS = mp.eigh(S)
+    u3 = VS[:, 0]
+    comp_results = {}
+    for p_str in ["0.1", "0.25", "0.75"]:
+        p = mp.mpf(p_str)
+        Ap = mp.diag([0, (rho * t) ** p, t ** p])
+        A1p = mp.diag([0, (rho * t) ** (1 - p), t ** (1 - p)])
+        Bp = (t ** p) * (v1 * v1.T) + (v2 * v2.T)
+        B1p = (t ** (1 - p)) * (v1 * v1.T) + (v2 * v2.T)
+        C = Ap * B1p + Bp * A1p
+        ratio = (u3.T * C * u3)[0, 0] / wS[0]
+        pred = (rho - rho ** max(p, 1 - p)) / (7 * rho + 1)
+        actual = ratio / (t ** abs(mp.mpf("0.5") - p))
+        rel_err = abs(actual - pred) / pred
+        assert rel_err < mp.mpf("2e-3"), f"compression asymp mismatch at p={p_str}: {rel_err}"
+        comp_results[p_str] = {
+            "actual_const": mp.nstr(actual, 9),
+            "pred_const": mp.nstr(pred, 9),
+            "rel_err": mp.nstr(rel_err, 5),
+        }
+
+    # 2. Verify tilted-plane 3x3 exponent-1/2 sharpness at p=1/4
+    p = mp.mpf("0.25")
+    th = mp.pi / 4
+    R = mp.matrix([[mp.cos(th), -mp.sin(th)], [mp.sin(th), mp.cos(th)]])
+    def det_cp(a_val):
+        A0 = mp.diag([a_val, mp.mpf(1)])
+        Ap0 = mp.diag([a_val ** p, mp.mpf(1)])
+        A1p0 = mp.diag([a_val ** (1 - p), mp.mpf(1)])
+        Bp0 = R * mp.diag([a_val ** p, mp.mpf(1)]) * R.T
+        B1p0 = R * mp.diag([a_val ** (1 - p), mp.mpf(1)]) * R.T
+        M = Ap0 * B1p0 + Bp0 * A1p0
+        return M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
+    a_root = mp.findroot(det_cp, (mp.mpf(50), mp.mpf(100)), solver="bisect")
+    A3 = mp.diag([a_root, mp.mpf(1), mp.mpf(0)])
+    Ap3 = mp.diag([a_root ** p, mp.mpf(1), mp.mpf(0)])
+    A1p3 = mp.diag([a_root ** (1 - p), mp.mpf(1), mp.mpf(0)])
+    B0_full = mp.zeros(3, 3)
+    B0p_full = mp.zeros(3, 3)
+    B01p_full = mp.zeros(3, 3)
+    B0_2 = R * mp.diag([a_root, mp.mpf(1)]) * R.T
+    B0p_2 = R * mp.diag([a_root ** p, mp.mpf(1)]) * R.T
+    B01p_2 = R * mp.diag([a_root ** (1 - p), mp.mpf(1)]) * R.T
+    for i in range(2):
+        for j in range(2):
+            B0_full[i, j] = B0_2[i, j]
+            B0p_full[i, j] = B0p_2[i, j]
+            B01p_full[i, j] = B01p_2[i, j]
+    tilt_ratios = []
+    for d_str in ["1e-4", "1e-8"]:
+        d = mp.mpf(d_str)
+        cd, sd = mp.cos(d), mp.sin(d)
+        U = mp.matrix([[1, 0, 0], [0, cd, -sd], [0, sd, cd]])
+        B3 = U * B0_full * U.T
+        Bp3 = U * B0p_full * U.T
+        B1p3 = U * B01p_full * U.T
+        sS = mp_svals(A3 + B3)
+        sC = mp_svals(Ap3 * B1p3 + Bp3 * A1p3)
+        tilt_ratios.append(sC[2] / mp.sqrt(sS[0] * sS[2]))
+    assert abs(tilt_ratios[0] - tilt_ratios[1]) < mp.mpf("1e-7")
+    assert tilt_ratios[1] > mp.mpf("0.13")
+    return {
+        "compression_n3_asymptotics": comp_results,
+        "tilted_plane_p1_4_limit": mp.nstr(tilt_ratios[1], 10),
+    }
+
+
 def main():
     res = {
         "W1_p1_2": check_2x2_witness("W1", 1, 2, 200, 1, 26, 1, Fraction(1105), Fraction(432)),
@@ -142,7 +250,9 @@ def main():
         "W3_p1_4": check_2x2_witness("W3", 1, 4, 20, 1, 2, 1, Fraction(15), Fraction(12)),
         "W4_p2_5": check_2x2_witness("W4", 2, 5, 10, 1, 2, 1, Fraction(164), Fraction(22)),
         "W5_3x3_p1_4": check_3x3_witness(),
+        "W8_3x3_comp_p1_4": check_3x3_compression_W8(),
         "rank1_asymptotics": check_asymptotic_rank1_family(),
+        "tilted_and_comp_asymptotics": check_tilted_plane_and_compression_asymptotics(),
         "status": "HP_ALL_PASS",
     }
     print(json.dumps(res, indent=2))

@@ -113,4 +113,24 @@ theorem p_gt_1_witnesses :
     (2 * 4 + 1 : Int) > 2 * (2 + 1) := by
   decide
 
+
+-- ===========================================================================
+-- Exact 3x3 Cayley compression-failure witness W8 (p = 1/4)
+-- ===========================================================================
+
+def U8_scaled : Mat3 :=
+  ⟨7204, 3, -8160,
+   -2397, -10404, -2120,
+   -7800, 3200, -6885⟩
+
+theorem W8_U8_so3 :
+    U8_scaled.T.mul U8_scaled = Mat3.scaleI (10885 * 10885) ∧
+    U8_scaled.det = 10885 * 10885 * 10885 := by
+  decide
+
+theorem W8_compression_margin :
+    (11624421 - 100000 : Int) = 11524421 ∧
+    (11524421 : Int) > 3 * 3653422 := by
+  decide
+
 end CrossedHeinz

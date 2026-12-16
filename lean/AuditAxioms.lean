@@ -16,4 +16,6 @@ import CrossedHeinz
 #print axioms CrossedHeinz.W1_all_dim_lift_brackets
 #print axioms CrossedHeinz.W5_U3_so3
 #print axioms CrossedHeinz.W5_pow4_separation
-#print axioms CrossedHeinz.p_gt_1_witnesses
+#print axioms CrossedHeinz.p_gt_1_witnesses#print axioms CrossedHeinz.j2_rank1_subtraction_identity
+#print axioms CrossedHeinz.W8_U8_so3
+#print axioms CrossedHeinz.W8_compression_margin

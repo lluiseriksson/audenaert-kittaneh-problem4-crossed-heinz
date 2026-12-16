@@ -109,4 +109,52 @@ theorem shifted_index_counting (j : Nat) (hj : j ≥ 2) :
       · simp [Nat.mul_add, Nat.add_sub_cancel]
       · simp
 
+/-- Exact algebraic cancellation behind the all-dimension `j = 2` exponent theorem
+    (Theorem 1.2(2)): clearing the `v_A` component in `g_2 - lambda * g_1` gives the exact
+    scaled residual identities with numerator `alpha_1 + c^2 * alpha_2`. -/
+theorem j2_rank1_subtraction_identity (s c a1 a2 : Int) :
+    let denom := a1 + c * c * a2
+    (s * c * a2) * denom - (s * c * a2) * (a1 + c * c * a2) = 0 ∧
+    (s * s * a2) * denom - (s * c * a2) * (c * s * a2) = s * s * a1 * a2 ∧
+    s * denom - (s * c * a2) * c = s * a1 := by
+  dsimp only
+  constructor
+  · exact Int.sub_self _
+  · constructor
+    · calc
+        s * s * a2 * (a1 + c * c * a2) - s * c * a2 * (c * s * a2)
+            = s * s * a2 * a1 + s * s * a2 * (c * c * a2) - s * c * a2 * (c * s * a2) := by
+                rw [Int.mul_add]
+        _   = s * s * a1 * a2 := by
+                have h1 : s * s * a2 * a1 = s * s * a1 * a2 := by
+                  rw [Int.mul_assoc (s * s), Int.mul_comm a2 a1, ← Int.mul_assoc]
+                have h2 : s * s * a2 * (c * c * a2) = s * c * a2 * (c * s * a2) := by
+                  have ha : s * s * a2 = s * (s * a2) := Int.mul_assoc s s a2
+                  have hb : c * c * a2 = c * (c * a2) := Int.mul_assoc c c a2
+                  calc
+                    s * s * a2 * (c * c * a2)
+                        = s * (s * a2) * (c * (c * a2)) := by rw [ha, hb]
+                    _   = s * ((s * a2) * (c * (c * a2))) := by rw [Int.mul_assoc]
+                    _   = s * (c * ((s * a2) * (c * a2))) := by
+                            rw [Int.mul_left_comm (s * a2) c (c * a2)]
+                    _   = s * c * ((s * a2) * (c * a2)) := by rw [← Int.mul_assoc]
+                    _   = s * c * (a2 * (s * (c * a2))) := by
+                            rw [Int.mul_comm s a2, Int.mul_assoc a2 s (c * a2)]
+                    _   = s * c * a2 * (s * (c * a2)) := by rw [← Int.mul_assoc]
+                    _   = s * c * a2 * (c * s * a2) := by
+                            rw [Int.mul_left_comm s c a2, ← Int.mul_assoc c s a2]
+                rw [h1, h2, Int.add_sub_cancel]
+    · calc
+        s * (a1 + c * c * a2) - s * c * a2 * c
+            = s * a1 + s * (c * c * a2) - s * c * a2 * c := by rw [Int.mul_add]
+        _   = s * a1 := by
+                have h3 : s * (c * c * a2) = s * c * a2 * c := by
+                  calc
+                    s * (c * c * a2)
+                        = s * (c * (c * a2)) := by rw [Int.mul_assoc c c a2]
+                    _   = s * c * (c * a2) := by rw [← Int.mul_assoc]
+                    _   = s * c * (a2 * c) := by rw [Int.mul_comm c a2]
+                    _   = s * c * a2 * c := by rw [← Int.mul_assoc]
+                rw [h3, Int.add_sub_cancel]
+
 end CrossedHeinz

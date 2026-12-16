@@ -6,10 +6,10 @@
 \usepackage{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{
-  pdftitle={Complete Resolution of the Audenaert-Kittaneh Singular-Value Problem for Crossed-Heinz Means},
+  pdftitle={Complete Resolution of the Audenaert-Kittaneh Singular-Value Problem and Exact Exponent Phase Transitions for Crossed-Heinz Means},
   pdfauthor={Lluis Eriksson},
   pdfsubject={Matrix analysis, singular-value inequalities, crossed-Heinz means},
-  pdfkeywords={Audenaert-Kittaneh Problem 4, crossed-Heinz means, singular values, Bourin conjecture}
+  pdfkeywords={Audenaert-Kittaneh Problem 4, crossed-Heinz means, singular values, exponent phase transition, spectral compression}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -31,8 +31,11 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\allowdisplaybreaks
+\raggedbottom
 
-\title[Resolution of Audenaert-Kittaneh Problem 4]{Complete Resolution of the Audenaert-Kittaneh Singular-Value Problem for Crossed-Heinz Means: Unbounded Blow-Up, Exact Shifted-Index Phase Transition, and Universal Geometric-Mean Bounds}
+\title[Crossed-Heinz Singular Values and Exponent Phase Transitions]{Complete Resolution of the Audenaert-Kittaneh Singular-Value Problem and Exact Exponent Phase Transitions for Crossed-Heinz Means}
 
 \author{Lluis Eriksson}
 \date{December 16, 2026}
@@ -40,7 +43,7 @@
 \begin{document}
 
 \begin{abstract}
-In Problem~4 of their 2012 problem list (\texttt{arXiv:1201.5232}; published in \emph{Banach Center Publications} 112, 2017), Audenaert and Kittaneh asked whether for all positive semidefinite matrices $A, B \in \M_n^+(\C)$ and all $p > 0$, the crossed-Heinz sum $C_p(A, B) = A^p B^{1-p} + B^p A^{1-p}$ satisfies the pointwise singular-value inequality $\sigma_i(C_p(A, B)) \le \sigma_i(A + B)$ for every index $i = 1, \dots, n$. We give a complete resolution across all dimensions $n \ge 1$, all indices $1 \le i \le n$, and all exponents $p > 0$. First, while $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ holds universally for $p \in (0, 1)$ (and equality holds at $p = 1$ for $A, B \succ 0$ or under $X^0 = I_n$), the inequality fails with unbounded blow-up for every $n \ge 2$, every $2 \le i \le n$, and every $p \in (0, 1)$, with exact supremum $\sup_{A, B \succ 0} \sigma_i(C_p(A, B)) / \sigma_i(A + B) = +\infty$ and explicit finite rational positive-definite witnesses (including a pure-integer witness at $p = 1/2$ certifying $\sigma_2(C_{1/2}) > 1105 > 432 > \sigma_2(A + B)$). For $p > 1$ (with $A, B \succ 0$), unbounded blow-up already occurs at $n = 1$ and hence for every $n \ge 1$ and every $1 \le i \le n$. Second, we establish a sharp universal index phase transition for shifted singular-value bounds $\sigma_i(C_p(A, B)) \le K \sigma_j(A + B)$: for every $j \ge 2$, every $1 \le i \le 2j - 2$, every fixed $n \ge \max(i, j)$, and every $p \in (0, 1)$, the ratio is unbounded, whereas for every $j \ge 1$, every $i \ge 2j - 1$, every $n \ge i$, and every $p \in (0, 1)$, we have $\sigma_i(C_p(A, B)) \le 2\max(p, 1 - p)\,\sigma_j(A + B)$ (with exact optimal constant $1$ at $p = 1/2$ and at $j = 1$). Third, we prove a self-contained universal geometric-mean singular-value ceiling $\sigma_j(C_p(A, B)) \le \sqrt{\sigma_1(A + B)\,\sigma_j(A + B)}$ with exact constant $1$ for all $n \ge 1$, all $1 \le j \le n$, and all $p \in (0, 1)$, together with an explicit rational $3 \times 3$ positive-definite witness at $p = 1/4$ showing that the sharper exponent-$\min(p, 1 - p)$ bound fails at $j = 3$ ($\sigma_3(C_{1/4})^4 > \sigma_1(A + B)\,\sigma_3(A + B)^3$). Fourth, we prove an exact $2 \times 2$ spectral-projection compression law $|\langle C_p(A, B) u_2, u_2 \rangle| \le \lambda_2(A + B)$ for all $A, B \in \M_2^+(\C)$ and $p \in [0, 1]$, and establish unbounded separation from Audenaert's 2007 ordinary Heinz theorem across all $n \ge 2$, $2 \le i \le n$, and $p \in (0, 1)$. All finite rational witnesses and core algebraic lemmas are independently certified by a zero-float rational script over $\Q$, a 50-digit arbitrary-precision cross-check, an adversarial pytest suite, and a pure \texttt{Init}-only Lean~4.36.0 formalization.
+In Problem~4 (Section~4, Matrix means) of their 2012 problem list (\texttt{arXiv:1201.5232}; published in \emph{Banach Center Publications} 112, 2017), Audenaert and Kittaneh asked whether for all positive semidefinite matrices $A, B \in \M_n^+(\C)$ and all $p > 0$, the crossed-Heinz sum $C_p(A, B) = A^p B^{1-p} + B^p A^{1-p}$ satisfies $\sigma_i(C_p(A, B)) \le \sigma_i(A + B)$ for every singular-value index $i = 1, \dots, n$. We resolve Problem~4 completely across all $(n, i, p)$ and establish the sharp quantitative singular-value, exponent, index-shift, and spectral-compression laws governing $C_p(A, B)$. First, while $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ holds universally for $p \in (0, 1)$ (and $C_1(A, B) = A + B$ holds for $A, B \succ 0$ or under $X^0 = I_n$), the pointwise inequality fails with unbounded blow-up for every $n \ge 2$, every $2 \le i \le n$, and every $p \in (0, 1)$, with explicit finite rational positive-definite witnesses (including a pure-integer witness at $p = 1/2$ certifying $\sigma_2(C_{1/2}) > 1105 > 432 > \sigma_2(A + B)$); for $p > 1$ ($A, B \succ 0$), blow-up is immediate already at $n = 1$. Second, we determine the exact optimal spectral-condition exponent $\alpha^*(n, j, p)$ in $\sigma_j(C_p(A, B)) \le C\,\sigma_1(A + B)^\alpha \sigma_j(A + B)^{1-\alpha}$ across all $n \ge 1$, $1 \le j \le n$, and $p \in (0, 1)$, uncovering a three-regime phase transition: $\alpha^*(n, 1, p) = 0$ (sharp constant $1$), $\alpha^*(n, 2, p) = \min(p, 1 - p)$ for every $n \ge 2$ (proved via an explicit universal upper bound $\sigma_2(C_p) \le 8\,\sigma_1(A + B)^{\min(p, 1-p)} \sigma_2(A + B)^{\max(p, 1-p)}$ and sharp rank-one lower bound), and $\alpha^*(n, j, p) = 1/2$ independently of $p \in (0, 1)$ for every $n \ge 3$ and every $3 \le j \le n$ (proved via a self-contained universal geometric-mean ceiling $\sigma_j(C_p) \le \sqrt{\sigma_1(A + B)\sigma_j(A + B)}$ with sharp constant $1$, matched for every $p \in (0, 1)$ by a tilted-plane singular-$2\times 2$ construction, and illustrated by an explicit rational $3 \times 3$ witness at $p = 1/4$). Third, for shifted bounds $\sigma_i(C_p) \le K\sigma_j(A + B)$ ($p \in (0, 1)$), we prove that $i = 2j - 1$ is the exact boundedness threshold, with blow-up in every fixed $n \ge \max(i, j)$ for $i \le 2j - 2$ and uniform bound $K \le 2\max(p, 1 - p)$ for $i \ge 2j - 1$. Fourth, we establish a sharp dimension-2 threshold for the eigenbasis compression inequality $|\langle C_p(A, B) u_j, u_j \rangle| \le \lambda_j(A + B)$: it holds universally for $n = 2$ and all $p \in [0, 1]$ (and for all $n \ge 1$ at $p = 1/2$), whereas for every $n \ge 3$, every $3 \le j \le n$, and every $p \in (0, 1) \setminus \{1/2\}$, the ratio blows up to $+\infty$ with explicit asymptotic rate $t^{|1/2 - p|}$ and a certified rational $3 \times 3$ witness at $p = 1/4$ exceeding $3$. All finite rational witnesses, exact polynomial and Davis-Kahan margins, and core integer algebraic identities are verified by a zero-float rational script over $\Q$, a 50-digit cross-check, an adversarial pytest suite, and an \texttt{Init}-only Lean~4.36.0 package (while all analytic proofs live in Sections~2 through~5).
 \end{abstract}
 
 \maketitle
@@ -64,29 +67,31 @@ Reversing the order of the factors in the second summand yields the \emph{crosse
 \[
 C_p(A, B) := A^p B^{1-p} + B^p A^{1-p},
 \]
-defined via the standard continuous functional calculus (with $0^r = 0$ for $r > 0$) for all $A, B \in \M_n^+(\C)$ when $p \in (0, 1)$, and for all $A, B \succ 0$ when $p \ge 1$ (at the endpoints $p \in \{0, 1\}$ we adopt the standard convention $X^0 = I_n$, so $C_0(A, B) = C_1(A, B) = A + B$; we also remark on the support-projection convention $X^0 = P_{\operatorname{ran}(X)}$ where relevant). Note the adjoint symmetry $C_{1-p}(A, B) = C_p(A, B)^*$, which implies $\sigma_i(C_{1-p}(A, B)) = \sigma_i(C_p(A, B))$ for all $i$. Bourin~\cite[Question~4]{Bourin2009} asked whether $||| C_p(A, B) ||| \le ||| A + B |||$ holds for every unitarily invariant norm and all $p \in (0, 1)$. Although $C_p(A, B)$ cannot be dominated in general by $H_p(A, B)$ in dimension $n \ge 3$ (Bottazzi, Elencwajg, Larotonda, and Varela~\cite{BELV2015} constructed $3 \times 3$ matrices with $\|C_p(A, B)\|_\infty > \|H_p(A, B)\|_\infty$), Bourin's norm question was progressively settled for $[1/4, 3/4]$ by Kittaneh and Ricard~\cite{KittanehRicard2025}, for $n = 2$ (via the stronger weak majorization $s(C_p(A, B)) \prec_w s(H_p(A, B))$) by Sababheh and Bourin~\cite{SababhehBourin2026} (see also~\cite{BourinSababheh2026b} for parameters outside $(0, 1)$), and in full generality for all $n \ge 1$ and $p \in (0, 1)$ by Tian and Xu~\cite{TianXu2026a,TianXu2026}.
+defined via the continuous functional calculus (with $0^r = 0$ for $r > 0$) for all $A, B \in \M_n^+(\C)$ when $p \in (0, 1)$, and for all $A, B \succ 0$ when $p \ge 1$ (at the endpoints $p \in \{0, 1\}$ we adopt the convention $X^0 = I_n$ on $\M_n^+(\C)$, under which $C_0(A, B) = C_1(A, B) = A + B$; we remark explicitly whenever the alternative support-projection convention $X^0 = P_{\operatorname{ran}(X)}$ differs for singular inputs). Note the adjoint symmetry $C_{1-p}(A, B) = C_p(A, B)^*$, which implies $\sigma_i(C_{1-p}(A, B)) = \sigma_i(C_p(A, B))$ for all $i$.
 
-Motivated by~\eqref{eq:audenaert-heinz}, Audenaert and Kittaneh~\cite[Problem~4]{AudenaertKittaneh2012} posed the stronger pointwise singular-value counterpart to Bourin's question:
+Bourin~\cite[Question~4]{Bourin2009} asked whether $||| C_p(A, B) ||| \le ||| A + B |||$ holds for every unitarily invariant norm and all $p \in (0, 1)$. Although $C_p(A, B)$ cannot be dominated in general by $H_p(A, B)$ in dimension $n \ge 3$ (Bottazzi, Elencwajg, Larotonda, and Varela~\cite{BELV2015} constructed $3 \times 3$ matrices with $\|C_p(A, B)\|_\infty > \|H_p(A, B)\|_\infty$), Bourin's norm conjecture was established for $p \in [1/4, 3/4]$ by Kittaneh and Ricard~\cite{KittanehRicard2025}, and recent preprints have addressed the $n = 2$ weak-majorization threshold~\cite{SababhehBourin2026}, parameters outside $(0, 1)$~\cite{BourinSababheh2026b}, and the full norm inequality for all $p \in (0, 1)$~\cite{TianXu2026a,TianXu2026}. Our proofs below do not depend logically on any unrefereed preprint: every operator-norm bound used in our theorems is proved completely self-contained in Section~\ref{sec:exponents}.
+
+Motivated by~\eqref{eq:audenaert-heinz}, Audenaert and Kittaneh~\cite[Section~4, Problem~4]{AudenaertKittaneh2012} posed the stronger pointwise singular-value counterpart to Bourin's question:
 
 \medskip
-\noindent\textbf{Problem 4 (Audenaert and Kittaneh, 2012/2017).}
+\noindent\textbf{Problem 4 (Audenaert and Kittaneh, 2012/2017, verbatim).}
 \emph{Given $A, B \ge 0$ and $p > 0$, is it true that}
 \begin{equation}\label{eq:ak-prob4}
 \sigma_i\bigl(A^p B^{1-p} + B^p A^{1-p}\bigr) \le \sigma_i(A + B)
 \end{equation}
-\emph{for every $i = 1, \dots, n$?}
+\emph{for all $i$?}
 \medskip
 
-Even after the resolution of Bourin's unitarily invariant norm conjecture (which is equivalent to weak majorization of singular-value sums $\sum_{k=1}^m \sigma_k(C_p(A, B)) \le \sum_{k=1}^m \sigma_k(A + B)$), the complete pointwise singular-value behavior of $C_p(A, B)$ across all $(n, i, p)$ remained unestablished in the literature. At the midpoint $p = 1/2$, combining Weyl's additive singular-value inequality~\cite[Problem~III.6.5]{Bhatia1997} with Bhatia and Kittaneh's midpoint inequality~\cite{BhatiaKittaneh1990} yields the shifted bound $\sigma_{2j-1}(C_{1/2}(A, B)) \le \sigma_j(A + B)$, whereas no sharp characterization of the phase boundary in $(i, j, p)$ or quantitative ceiling on individual singular values $\sigma_j(C_p(A, B))$ was known.
+At the midpoint $p = 1/2$, setting $X = A^{1/2}$ and $Y = B^{1/2}$ converts~\eqref{eq:ak-prob4} into comparing the singular values of the anticommutator $XY + YX$ with those of $X^2 + Y^2$ for $X, Y \ge 0$. While the Bhatia-Kittaneh inequality $2\sigma_i(XY) \le \sigma_i(X^2 + Y^2)$~\cite{BhatiaKittaneh1990} combined with Weyl's inequality~\cite[Problem~III.6.5]{Bhatia1997} yields the shifted bound $\sigma_{2j-1}(XY + YX) \le \sigma_j(X^2 + Y^2)$, unshifted pointwise dominance $\sigma_i(C_p(A, B)) \le \sigma_i(A + B)$ fails drastically for every $i \ge 2$ and every $p \in (0, 1)$, even in dimension $n = 2$ where weak majorization $s(C_p) \prec_w s(A + B)$ holds.
 
 \subsection{Main results}
 
-We resolve Audenaert and Kittaneh's Problem~4 completely across all dimensions $n \ge 1$, all indices $1 \le i \le n$, and all exponents $p > 0$, and establish the sharp shifted-index, geometric-mean, and spectral-compression laws governing $C_p(A, B)$.
+While the refutation of~\eqref{eq:ak-prob4} itself rests on a clean $2 \times 2$ rank-one mechanism (and the $p > 1$ branch is an immediate scalar observation included for completeness), the deeper picture of how individual singular values and spectral compressions of $C_p(A, B)$ behave relative to $A + B$ exhibits two sharp, non-obvious dimension-and-index phase transitions. We present four main theorems resolving Problem~4 and establishing this complete quantitative theory.
 
 \begin{theorem}[Complete resolution of Audenaert-Kittaneh Problem~4]\label{thm:main-ak4}
 Let $n \ge 1$, $1 \le i \le n$, and $p > 0$.
 \begin{enumerate}
-\item \emph{(Positive regime.)} At $p = 1$, $C_1(A, B) = A + B$ and~\eqref{eq:ak-prob4} holds with equality for all $n \ge 1$ and $1 \le i \le n$. For $n = 1$ and $p \in (0, 1)$, \eqref{eq:ak-prob4} holds identically. For all $n \ge 1$, $p \in (0, 1)$, and $i = 1$, the top singular-value bound $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ holds for all $A, B \in \M_n^+(\C)$.
+\item \emph{(Positive regime.)} At $p = 1$, for all $A, B \succ 0$ (and on $\M_n^+(\C)$ under the convention $X^0 = I_n$), $C_1(A, B) = A + B$ and~\eqref{eq:ak-prob4} holds with equality for all $n \ge 1$ and $1 \le i \le n$. (Under the support-projection convention $X^0 = P_{\operatorname{ran}(X)}$, $C_1(A, B) = A P_{\operatorname{ran}(B)} + B P_{\operatorname{ran}(A)}$ can differ from $A + B$ on singular inputs; see Remark~\ref{rem:p1-conv}.) For $n = 1$ and $p \in (0, 1)$, \eqref{eq:ak-prob4} holds identically. For all $n \ge 1$, $p \in (0, 1)$, and $i = 1$, the top singular-value bound $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ holds for all $A, B \in \M_n^+(\C)$.
 \item \emph{(Complete refutation and unbounded blow-up for $p \in (0, 1)$, $i \ge 2$.)} For every $n \ge 2$, every $2 \le i \le n$, and every $p \in (0, 1)$,
 \[
 \sup_{A, B \succ 0} \frac{\sigma_i\bigl(A^p B^{1-p} + B^p A^{1-p}\bigr)}{\sigma_i(A + B)} = +\infty.
@@ -101,18 +106,14 @@ c\, a^{\min(p, 1-p)} \bigl(1 + o(1)\bigr), & p \in (0, 1) \setminus \{1/2\}, \\[
 \end{cases}
 \qquad (a \to +\infty).
 \end{equation}
-Perturbing to $A_\varepsilon = A(a) + \varepsilon I_2$, $B_\varepsilon = B(c) + \varepsilon I_2$ ($\varepsilon > 0$ small) and lifting by block direct sums $M_{\mathrm{hi}} I_{i-2} \oplus (\cdot) \oplus \delta I_{n-i}$ achieves the same blow-up for every $n \ge 2$ and every $2 \le i \le n$ within the strictly positive-definite cone.
-\item \emph{(Unbounded blow-up for $p > 1$.)} For every $n \ge 1$, every $1 \le i \le n$, and every $p > 1$,
-\[
-\sup_{A, B \succ 0} \frac{\sigma_i\bigl(A^p B^{1-p} + B^p A^{1-p}\bigr)}{\sigma_i(A + B)} = +\infty,
-\]
-already realized by the scalar multiples $A = M I_n$, $B = I_n$ ($M \to +\infty$), for which the ratio equals $(M^p + M^{1-p})/(M + 1) \sim M^{p-1}$.
-\item \emph{(Explicit finite rational positive-definite witnesses.)} In particular, for $p = 1/2$ the pure-integer strictly positive-definite pair
+Perturbing to $A_\varepsilon = A(a) + \varepsilon I_2$, $B_\varepsilon = B(c) + \varepsilon I_2$ ($\varepsilon \downarrow 0$) and lifting by block direct sums $M_{\mathrm{hi}} I_{i-2} \oplus (\cdot) \oplus \delta I_{n-i}$ achieves the same blow-up for every $n \ge 2$ and every $2 \le i \le n$ inside the strictly positive-definite cone.
+\item \emph{(Immediate scalar blow-up for $p > 1$.)} For every $n \ge 1$, every $1 \le i \le n$, and every $p > 1$, the scalar multiples $A = M I_n \succ 0$, $B = I_n \succ 0$ ($M \to +\infty$) immediately yield $\sigma_i(C_p(A, B)) / \sigma_i(A + B) = (M^p + M^{1-p}) / (M + 1) \sim M^{p-1} \to +\infty$.
+\item \emph{(Explicit finite rational positive-definite witnesses.)} At $p = 1/2$, the pure-integer strictly positive-definite pair
 \[
 A = \begin{pmatrix} 40000 & 0 \\ 0 & 1 \end{pmatrix}, \qquad
 B = \begin{pmatrix} 244 & 324 \\ 324 & 433 \end{pmatrix}
 \]
-has pure-integer positive-definite square roots $A^{1/2} = \diag(200, 1)$ and $B^{1/2} = \begin{pmatrix} 10 & 12 \\ 12 & 17 \end{pmatrix}$, yields $C_{1/2}(A, B) = \begin{pmatrix} 4000 & 2412 \\ 2412 & 34 \end{pmatrix}$ and $A + B = \begin{pmatrix} 40244 & 324 \\ 324 & 434 \end{pmatrix}$, and satisfies the exact integer-certified strict violation
+has pure-integer square roots $A^{1/2} = \diag(200, 1)$ and $B^{1/2} = \begin{pmatrix} 10 & 12 \\ 12 & 17 \end{pmatrix}$, yielding $C_{1/2}(A, B) = \begin{pmatrix} 4000 & 2412 \\ 2412 & 34 \end{pmatrix}$ and $A + B = \begin{pmatrix} 40244 & 324 \\ 324 & 434 \end{pmatrix}$, with the exact integer-certified strict violation
 \[
 \sigma_2\bigl(C_{1/2}(A, B)\bigr) > 1105 > 432 > \sigma_2(A + B), \qquad
 \frac{\sigma_2(C_{1/2}(A, B))}{\sigma_2(A + B)} > \frac{1105}{432} > \frac{5}{2}.
@@ -121,14 +122,59 @@ Block lifting by $50000\,I_{i-2} \oplus (\cdot) \oplus I_{n-i}$ yields an explic
 \end{enumerate}
 \end{theorem}
 
-Next, we determine the exact critical index shift separating unbounded blow-up from uniform boundedness across all dimensions and all $p \in (0, 1)$.
+Given that $\sigma_j(C_p(A, B)) / \sigma_j(A + B)$ diverges for every $j \ge 2$, the natural quantitative question is what exact power of the spectral condition ratio $\sigma_1(A + B) / \sigma_j(A + B)$ controls $\sigma_j(C_p(A, B)) / \sigma_j(A + B)$. Our second main theorem answers this question completely across all dimensions $n \ge 1$, all indices $1 \le j \le n$, and all $p \in (0, 1)$, revealing an unexpected three-regime exponent phase transition between $j = 1$, $j = 2$, and $j \ge 3$.
 
-\begin{theorem}[Sharp shifted-index phase transition]\label{thm:shifted}
+\begin{theorem}[Complete three-regime spectral-condition exponent phase transition]\label{thm:exponent-phase}
+For every $n \ge 1$, every $1 \le j \le n$, and every $p \in (0, 1)$, define the optimal spectral-condition exponent
+\[
+\alpha^*(n, j, p) := \inf\left\{ \alpha \ge 0 \;:\;
+\sup_{\substack{A, B \in \M_n^+(\C) \\ \sigma_j(A + B) > 0}}
+\frac{\sigma_j\bigl(C_p(A, B)\bigr)}{\sigma_1(A + B)^\alpha\,\sigma_j(A + B)^{1 - \alpha}} < +\infty
+\right\}.
+\]
+Then $\alpha^*(n, j, p)$ is given exactly by the three-regime law
+\begin{equation}\label{eq:alpha-star}
+\alpha^*(n, j, p) =
+\begin{cases}
+0, & j = 1 \;\; (n \ge 1), \\[3pt]
+\min(p, 1 - p), & j = 2 \;\; (n \ge 2), \\[3pt]
+1/2, & 3 \le j \le n \;\; (n \ge 3).
+\end{cases}
+\end{equation}
+More precisely:
+\begin{enumerate}
+\item \emph{(Regime $j = 1$: exact constant $1$.)} For all $n \ge 1$, all $A, B \in \M_n^+(\C)$, and all $p \in (0, 1)$, $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$, with equality at $A = B = I_n$.
+\item \emph{(Regime $j = 2$, all dimensions $n \ge 2$: exact exponent $\min(p, 1 - p)$.)} For every $n \ge 2$, every $A, B \in \M_n^+(\C)$, and every $p \in (0, 1)$,
+\begin{equation}\label{eq:j2-universal}
+\sigma_2\bigl(C_p(A, B)\bigr) \le 8\,\sigma_1(A + B)^{\min(p, 1-p)}\,\sigma_2(A + B)^{\max(p, 1-p)}.
+\end{equation}
+Conversely, the rank-one family of Theorem~\ref{thm:main-ak4}(2) (lifted to any $n \ge 2$) attains $\sigma_2(C_p) / (\sigma_1^\alpha \sigma_2^{1-\alpha}) \to +\infty$ for every $\alpha < \min(p, 1 - p)$.
+\item \emph{(Regime $j \ge 3$, all dimensions $n \ge 3$: universal geometric-mean ceiling and $p$-independent exponent $1/2$.)} For every $n \ge 1$, every $A, B \in \M_n^+(\C)$, every $1 \le j \le n$, and every $p \in (0, 1)$,
+\begin{equation}\label{eq:geom-mean}
+\sigma_j\bigl(C_p(A, B)\bigr) \le \sqrt{\sigma_1(A + B)\,\sigma_j(A + B)},
+\end{equation}
+where the constant $1$ is sharp (attained with equality at $A = B = I_n$ for every $n, j, p$; in the large-condition-number limit at $p = 1/2$, the rank-one family attains the asymptotic prefactor $\phi^{-5/2} = ((\sqrt{5}-1)/2)^{5/2} \approx 0.300283$). Conversely, for every $n \ge 3$, every $3 \le j \le n$, every $p \in (0, 1)$, and every $\alpha < 1/2$,
+\begin{equation}\label{eq:j3-sharp-exp}
+\sup_{A, B \succ 0,\; A, B \in \M_n^+(\C)} \frac{\sigma_j\bigl(C_p(A, B)\bigr)}{\sigma_1(A + B)^\alpha\,\sigma_j(A + B)^{1 - \alpha}} = +\infty,
+\end{equation}
+realized by tilting two strictly positive-definite $2 \times 2$ matrices with $\det C_p(A_0, B_0) = 0$ out of a common plane by angle $\delta \downarrow 0$. In particular, at $n = 3$, $j = 3$, $p = 1/4$, an explicit rational positive-definite Cayley pair $(A, B) \in \M_3^+(\Q)^2$ with exact rational fourth roots certifies
+\begin{align*}
+\sigma_3\bigl(C_{1/4}(A, B)\bigr) &> 358 > 36 > \sigma_3(A + B), \\
+\sigma_3\bigl(C_{1/4}(A, B)\bigr)^4 &> 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 > \sigma_1(A + B)\,\sigma_3(A + B)^3.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+The geometric origin of the discontinuous jump from $\alpha^*(n, 2, p) = \min(p, 1 - p)$ to $\alpha^*(n, j, p) = 1/2$ for $j \ge 3$ is transparent from our proofs: when $\sigma_2(A + B) \ll \sigma_1(A + B)$, both $A$ and $B$ are rank-one matrices up to $O(\sigma_2)$ perturbations, forcing their leading interaction to live inside a two-dimensional subspace; when $\sigma_3(A + B) \ll \sigma_1(A + B)$ in dimension $n \ge 3$, $A$ and $B$ may both have rank $2$ on planes tilted by angle $\delta \sim \sqrt{\sigma_3/\sigma_1}$, and choosing $\det C_p(A_0, B_0) = 0$ on the common plane makes the $O(\delta)$ out-of-plane cross-coupling generate a third singular value of order $\Theta(\delta) = \Theta(\sqrt{\sigma_1\sigma_3})$ for every $p \in (0, 1)$.
+
+Next, we determine the exact index threshold separating unbounded blow-up from uniform boundedness for shifted singular-value comparisons $\sigma_i(C_p(A, B)) \le K \sigma_j(A + B)$.
+
+\begin{theorem}[Exact shifted-index boundedness threshold]\label{thm:shifted}
 For positive integers $i, j \ge 1$ and $p \in (0, 1)$, define
 \[
 K(i, j; p) := \sup_{n \ge \max(i, j)}\; \sup_{\substack{A, B \in \M_n^+(\C) \\ \sigma_j(A + B) > 0}} \frac{\sigma_i\bigl(C_p(A, B)\bigr)}{\sigma_j(A + B)}.
 \]
-Then $i = 2j - 1$ is the exact phase boundary for every $p \in (0, 1)$:
+Then $i = 2j - 1$ is the exact boundedness threshold for every $p \in (0, 1)$:
 \begin{enumerate}
 \item \emph{(Unbounded regime: $j \ge 2$ and $1 \le i \le 2j - 2$.)} For every $j \ge 2$, every $1 \le i \le 2j - 2$, every fixed dimension $n \ge \max(i, j)$, and every $p \in (0, 1)$,
 \[
@@ -143,48 +189,37 @@ so that $1 \le K(i, j; p) \le 2\max(p, 1 - p) < 2$. Moreover, $K(i, j; 1/2) = 1$
 \end{enumerate}
 \end{theorem}
 
-Although $\sigma_j(C_p(A, B)) / \sigma_j(A + B)$ is unbounded for $j \ge 2$, we prove that its growth is universally controlled by the square root of the spectral condition ratio $\sigma_1(A + B) / \sigma_j(A + B)$ with exact constant $1$.
+Finally, we determine the exact dimension threshold for diagonal compression of $C_p(A, B)$ in the eigenbasis of $A + B$, together with the separation between $C_p$ and Audenaert's ordinary Heinz sum $H_p$.
 
-\begin{theorem}[Universal geometric-mean singular-value ceiling and dimension-3 separation]\label{thm:geom-mean}
+\begin{theorem}[Sharp dimension-2 threshold for eigenbasis compression and separation from $H_p$]\label{thm:compression}
 \leavevmode
 \begin{enumerate}
-\item \emph{(Universal geometric-mean ceiling.)} For all $n \ge 1$, all $A, B \in \M_n^+(\C)$, all $1 \le j \le n$, and all $p \in (0, 1)$,
-\begin{equation}\label{eq:geom-mean}
-\sigma_j\bigl(C_p(A, B)\bigr) \le \sqrt{\sigma_1(A + B)\,\sigma_j(A + B)}.
-\end{equation}
-In particular, whenever $\sigma_j(A + B) > 0$,
-\[
-\frac{\sigma_j(C_p(A, B))}{\sigma_j(A + B)} \le \sqrt{\frac{\sigma_1(A + B)}{\sigma_j(A + B)}}.
-\]
-At $p = 1/2$, the exponent $1/2$ in~\eqref{eq:geom-mean} is sharp for every $j \ge 2$, with the rank-one family attaining the asymptotic constant $\phi^{-5/2} = ((\sqrt{5}-1)/2)^{5/2} \approx 0.300283$ at $c = (\sqrt{5}-1)/2$.
-\item \emph{(Failure of the exponent-$\min(p, 1 - p)$ ceiling at $n = 3, j = 3$.)} Although the rank-one $2 \times 2$ family scales as $\sigma_1(A + B)^{\min(p, 1-p)} \sigma_2(A + B)^{\max(p, 1-p)}$, the corresponding exponent-$\min(p, 1 - p)$ bound with constant $1$ fails at $n = 3$, $j = 3$, $p = 1/4$: there exists an explicit rational strictly positive-definite pair $(A, B) \in \M_3^+(\Q)^2$ with exact rational fourth roots such that
-\begin{align*}
-\sigma_3\bigl(C_{1/4}(A, B)\bigr) &> 358 > 36 > \sigma_3(A + B), \\
-\sigma_3\bigl(C_{1/4}(A, B)\bigr)^4 &> 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 > \sigma_1(A + B)\,\sigma_3(A + B)^3.
-\end{align*}
-\end{enumerate}
-\end{theorem}
-
-Finally, we explain both the local spectral cancellation hidden inside the eigenbasis of $A + B$ and the exact geometric mechanism separating crossed-Heinz means from Audenaert's ordinary Heinz theorem.
-
-\begin{theorem}[Exact $2 \times 2$ spectral-projection compression and separation from $H_p$]\label{thm:compression}
-\leavevmode
-\begin{enumerate}
-\item \emph{(Exact $2 \times 2$ spectral-projection compression law.)} For all $A, B \in \M_2^+(\C)$ and all $p \in [0, 1]$, if $u_2 \in \C^2$ is a unit eigenvector of $A + B$ for $\lambda_2(A + B)$, then $\langle C_p(A, B) u_2, u_2 \rangle \in \R$ and
+\item \emph{(Universal $2 \times 2$ eigenbasis compression law.)} For all $A, B \in \M_2^+(\C)$ and all $p \in [0, 1]$, if $u_2 \in \C^2$ is a unit eigenvector of $A + B$ for $\lambda_2(A + B)$, then $\langle C_p(A, B) u_2, u_2 \rangle \in \R$ and
 \begin{equation}\label{eq:comp-2x2}
 \bigl|\langle C_p(A, B) u_2, u_2 \rangle\bigr| \le \lambda_2(A + B).
 \end{equation}
+\item \emph{(Midpoint L\"owner compression in all dimensions.)} At $p = 1/2$, for every $n \ge 1$ and every $A, B \in \M_n^+(\C)$, $-(A + B) \le C_{1/2}(A, B) \le A + B$, so $|\langle C_{1/2}(A, B) x, x \rangle| \le \langle (A + B) x, x \rangle$ for every $x \in \C^n$.
+\item \emph{(Unbounded failure of eigenbasis compression for $n \ge 3$ and $p \ne 1/2$.)} For every $n \ge 3$, every $3 \le j \le n$, and every $p \in (0, 1) \setminus \{1/2\}$,
+\[
+\sup_{\substack{A, B \succ 0,\; A, B \in \M_n^+(\C) \\ \lambda_j(A + B) \text{ simple}}}
+\frac{\bigl|\langle C_p(A, B) u_j, u_j \rangle\bigr|}{\lambda_j(A + B)} = +\infty,
+\]
+where $u_j$ denotes a unit eigenvector of $A + B$ for $\lambda_j(A + B)$. Explicitly, an analytic one-parameter family in $\M_3^+(\R)$ with ratio parameter $\rho > 1$ achieves
+\begin{equation}\label{eq:comp-n3-asymp}
+\frac{\langle C_p(A_t, B_t) u_3, u_3 \rangle}{\lambda_3(A_t + B_t)}
+= \frac{\rho - \rho^{\max(p, 1-p)}}{7\rho + 1}\, t^{\,|1/2 - p|\,} + O(1) \qquad (t \to +\infty).
+\end{equation}
+Moreover, at $n = 3$ and $p = 1/4$, an explicit rational strictly positive-definite Cayley pair $(A, B) \in \M_3^+(\Q)^2$ ($W_8$) certifies
+\[
+\bigl|\langle C_{1/4}(A, B) u_3, u_3 \rangle\bigr| > 11{,}524{,}421 > 3 \cdot 3{,}653{,}422 > 3\,\lambda_3(A + B).
+\]
 \item \emph{(Unbounded separation from ordinary Heinz means.)} For every $n \ge 2$, every $2 \le i \le n$, and every $p \in (0, 1)$,
 \[
 \sup_{A, B \succ 0} \frac{\sigma_i\bigl(C_p(A, B)\bigr)}{\sigma_i\bigl(H_p(A, B)\bigr)} = +\infty.
 \]
-On the pure-integer $2 \times 2$ witness of Theorem~\ref{thm:main-ak4}(4) at $p = 1/2$, $\sigma_2(H_{1/2}(A, B)) < 4$ while $\sigma_2(C_{1/2}(A, B)) > 1105$, yielding a certified separation factor exceeding $276$ (even though $s(C_{1/2}) \prec_w s(H_{1/2})$ holds in dimension $n = 2$ by~\cite{SababhehBourin2026}).
+On the pure-integer $2 \times 2$ witness of Theorem~\ref{thm:main-ak4}(4) at $p = 1/2$, $\sigma_2(H_{1/2}(A, B)) < 4$ while $\sigma_2(C_{1/2}(A, B)) > 1105$, yielding a certified ratio exceeding $276$ (highlighting the sharp contrast with weak majorization $s(C_p) \prec_w s(H_p)$ in dimension $n = 2$).
 \end{enumerate}
 \end{theorem}
-
-\begin{remark}[Complete self-containment and relation to recent work]
-Our proof of Theorem~\ref{thm:main-ak4}(1) and Theorem~\ref{thm:geom-mean}(1) is completely self-contained. Using the Kittaneh-Ricard block factorization $C_p(A, B) = \mathcal{R}\mathcal{T}$~\cite{KittanehRicard2025}, the bound~\eqref{eq:geom-mean} reduces directly to the operator-norm inequality $\|K_r(A, B)\|_\infty \le \|A + B\|_\infty$ for $K_r(A, B) = B^{(1-r)/2}A^r B^{(1-r)/2} + A^{(1-r)/2} B^r A^{(1-r)/2}$ and $r = |2p - 1| \in [0, 1)$. For $r \in [0, 1/2]$ (equivalently $p \in [1/4, 3/4]$), we give a five-line elementary proof via L\"owner-Heinz monotonicity and Young's scalar inequality (Lemma~\ref{lem:Kr-small}). For $r \in [1/2, 1)$, we present the simplified rank-one ($W = 0$) specialization of the variational estimate of Tian and Xu~\cite{TianXu2026} (Lemma~\ref{lem:Kr-large}), which avoids all higher-rank truncation terms and makes the entire paper self-contained.
-\end{remark}
 
 \section{Exact Rank-One Analysis and Proof of \texorpdfstring{Theorem~\ref{thm:main-ak4}}{Theorem 1.1}}\label{sec:ak4}
 
@@ -219,14 +254,14 @@ In particular, $\sigma_1(C_p(A, B)) \sigma_2(C_p(A, B)) = c^2 s^2 a b$ is indepe
 \end{lemma}
 
 \begin{proof}
-Since $A = a e_1 e_1^*$ and $B = b v v^*$ are rank-one positive semidefinite matrices, $\Tr(A + B) = a + b$ and $\det(A + B) = a b s^2$. Solving $\lambda^2 - (a + b)\lambda + a b s^2 = 0$ gives $\sigma_1(A + B)$ and $\sigma_2(A + B) = a b s^2 / \sigma_1(A + B)$. For $b = 1$ and $a > 1$, we have $(a - 1)^2 + 4 a c^2 < (a + 1)^2$, giving $\sigma_1(A + B) < a + 1$; conversely, evaluating the characteristic polynomial at $a + c^2$ gives $(a + c^2)^2 - (a + 1)(a + c^2) + a s^2 = c^2(c^2 - 1) < 0$, so $a + c^2 < \sigma_1(A + B)$. Hence $a s^2 / (a + 1) < \sigma_2(A + B) < a s^2 / (a + c^2) < s^2$.
+Since $A = a e_1 e_1^*$ and $B = b v v^*$ are rank-one positive semidefinite matrices, $\Tr(A + B) = a + b$ and $\det(A + B) = a b s^2$. Solving $\lambda^2 - (a + b)\lambda + a b s^2 = 0$ gives $\sigma_1(A + B)$ and $\sigma_2(A + B) = a b s^2 / \sigma_1(A + B)$. For $b = 1$ and $a > 1$, $(a - 1)^2 + 4 a c^2 < (a + 1)^2$ gives $\sigma_1(A + B) < a + 1$; conversely, evaluating the characteristic polynomial at $a + c^2$ gives $(a + c^2)^2 - (a + 1)(a + c^2) + a s^2 = c^2(c^2 - 1) < 0$, so $a + c^2 < \sigma_1(A + B)$. Hence $a s^2 / (a + 1) < \sigma_2(A + B) < a s^2 / (a + c^2) < s^2$.
 
 For the fractional powers, $A^r = a^r e_1 e_1^*$ and $B^r = b^r v v^*$ for every $r > 0$. Since $e_1^* v = v^* e_1 = c$,
 \[
 A^p B^{1-p} = c a^p b^{1-p} e_1 v^* = \alpha \begin{pmatrix} c & s \\ 0 & 0 \end{pmatrix}, \qquad
 B^p A^{1-p} = c b^p a^{1-p} v e_1^* = \beta \begin{pmatrix} c & 0 \\ s & 0 \end{pmatrix}.
 \]
-Adding yields the stated formula for $C_p(A, B)$, from which $\det C_p(A, B) = -s^2 \alpha \beta = -c^2 s^2 a b$ and $\|C_p(A, B)\|_F^2 = c^2(\alpha + \beta)^2 + s^2(\alpha^2 + \beta^2)$ follow directly. Likewise, $H_p(A, B) = A^p B^{1-p} + A^{1-p} B^p = (\alpha + \beta) e_1 v^*$ has rank $1$, so $\sigma_2(H_p(A, B)) = 0$.
+Adding yields $C_p(A, B)$, from which $\det C_p(A, B) = -s^2 \alpha \beta = -c^2 s^2 a b$ and $\|C_p(A, B)\|_F^2 = c^2(\alpha + \beta)^2 + s^2(\alpha^2 + \beta^2)$ follow directly. Likewise, $H_p(A, B) = (\alpha + \beta) e_1 v^*$ has rank $1$, so $\sigma_2(H_p(A, B)) = 0$.
 
 Now fix $b = 1$ and let $a \to +\infty$. Write $m = \min(p, 1 - p) \in (0, 1/2]$ and $M = \max(p, 1 - p) = 1 - m$.
 \begin{itemize}
@@ -240,29 +275,25 @@ Dividing by $\sigma_2(A + B) = s^2(1 + O(a^{-1}))$ yields $\sigma_2(C_p)/\sigma_
 This establishes~\eqref{eq:rank1-asymp}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main-ak4}]
-\emph{Part~(1).} At $p = 1$, $A^1 B^0 + B^1 A^0 = A + B$ (with $0^0 = 1$ in the continuous functional calculus on $\M_n^+$, or directly for $A, B \succ 0$ and by continuity on $\M_n^+$). When $n = 1$ and $p \in (0, 1)$, scalar Young's inequality gives $a^p b^{1-p} + b^p a^{1-p} \le (p a + (1-p)b) + (p b + (1-p)a) = a + b$. The top singular-value bound $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ for all $n \ge 1$ and $p \in (0, 1)$ is the $j = 1$ case of Theorem~\ref{thm:geom-mean}(1), proved completely self-contained in Section~\ref{sec:geom}.
+\begin{remark}[Endpoint conventions at $p = 1$]\label{rem:p1-conv}
+For $A, B \succ 0$, $A^0 = B^0 = I_n$ unambiguously, giving $C_1(A, B) = A + B$. On the boundary of $\M_n^+(\C)$, the convention $X^0 = I_n$ retains $C_1(A, B) = A + B$, whereas the support-projection convention $X^0 = P_{\operatorname{ran}(X)}$ yields $C_1(A, B) = A P_{\operatorname{ran}(B)} + B P_{\operatorname{ran}(A)}$, which is $\lim_{p \uparrow 1} C_p(A, B)$ and can vanish when $A$ and $B$ have orthogonal ranges; note that even under the support-projection convention, taking $p \uparrow 1$ in~\eqref{eq:geom-mean} preserves $\sigma_1(C_1) \le \sigma_1(A + B)$.
+\end{remark}
 
-\emph{Part~(2).} Fix $n \ge 2$, $2 \le i \le n$, and $p \in (0, 1)$. For any $a > 1$ and $c = 1/\sqrt{2}$, Lemma~\ref{lem:rank1} gives $\sigma_2(C_p(A(a), B(c))) / \sigma_2(A(a) + B(c)) \to +\infty$ as $a \to +\infty$. For each fixed $a > 1$, the map $\varepsilon \mapsto (A_\varepsilon, B_\varepsilon) = (A(a) + \varepsilon I_2, B(c) + \varepsilon I_2)$ lies in the strictly positive-definite cone for $\varepsilon > 0$, and the singular values of $C_p(A_\varepsilon, B_\varepsilon)$ and $A_\varepsilon + B_\varepsilon$ depend continuously on $\varepsilon \ge 0$ (since $x \mapsto x^p$ and $x \mapsto x^{1-p}$ are continuous on $[0, \infty)$). Because $\sigma_2(A(a) + B(c)) > 0$, choosing $\varepsilon > 0$ sufficiently small preserves the ratio within any desired tolerance.
+\begin{proof}[Proof of Theorem~\ref{thm:main-ak4}]
+\emph{Part~(1).} At $p = 1$, for all $A, B \succ 0$ (and on $\M_n^+(\C)$ under $X^0 = I_n$), $C_1(A, B) = A + B$ holds identically. When $n = 1$ and $p \in (0, 1)$, scalar Young's inequality gives $a^p b^{1-p} + b^p a^{1-p} \le (p a + (1-p)b) + (p b + (1-p)a) = a + b$. The top singular-value bound $\sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ for all $n \ge 1$ and $p \in (0, 1)$ is the $j = 1$ case of Theorem~\ref{thm:exponent-phase}(3), proved completely self-contained in Section~\ref{sec:exponents}.
+
+\emph{Part~(2).} Fix $n \ge 2$, $2 \le i \le n$, and $p \in (0, 1)$. For $a > 1$ and $c = 1/\sqrt{2}$, Lemma~\ref{lem:rank1} gives $\sigma_2(C_p(A(a), B(c))) / \sigma_2(A(a) + B(c)) \to +\infty$ as $a \to +\infty$. For each fixed $a > 1$, the pair $(A_\varepsilon, B_\varepsilon) = (A(a) + \varepsilon I_2, B(c) + \varepsilon I_2)$ lies in the strictly positive-definite cone for $\varepsilon > 0$, and the singular values of $C_p(A_\varepsilon, B_\varepsilon)$ and $A_\varepsilon + B_\varepsilon$ depend continuously on $\varepsilon \ge 0$ (since $x \mapsto x^p$ and $x \mapsto x^{1-p}$ are continuous on $[0, \infty)$). Because $\sigma_2(A(a) + B(c)) > 0$, choosing $\varepsilon > 0$ sufficiently small preserves the ratio within any desired tolerance.
 
 To lift $(A_\varepsilon, B_\varepsilon) \in \M_2^+(\C)^2$ to $\M_n^+(\C)$ at any index $2 \le i \le n$, choose scalars $M_{\mathrm{hi}} > \frac{1}{2}\max\{\sigma_1(A_\varepsilon + B_\varepsilon), \sigma_1(C_p(A_\varepsilon, B_\varepsilon))\}$ and $0 < \delta < \frac{1}{2}\min\{\sigma_2(A_\varepsilon + B_\varepsilon), \sigma_2(C_p(A_\varepsilon, B_\varepsilon))\}$, and define the strictly positive-definite block-diagonal matrices (with the convention that $I_0$ denotes an omitted empty block)
 \begin{equation}\label{eq:lift}
 A_{n,i} := M_{\mathrm{hi}} I_{i-2} \oplus A_\varepsilon \oplus \delta I_{n-i}, \qquad
 B_{n,i} := M_{\mathrm{hi}} I_{i-2} \oplus B_\varepsilon \oplus \delta I_{n-i}.
 \end{equation}
-Because functional calculus acts blockwise on direct sums and $C_p(t I, t I) = 2 t I$, the ordered singular values of $A_{n,i} + B_{n,i}$ consist of $i - 2$ copies of $2 M_{\mathrm{hi}}$, followed by $\sigma_1(A_\varepsilon + B_\varepsilon)$ at index $i - 1$ and $\sigma_2(A_\varepsilon + B_\varepsilon)$ at index $i$, followed by $n - i$ copies of $2\delta$. The exact same block ordering holds for $C_p(A_{n,i}, B_{n,i})$. Consequently,
-\[
-\frac{\sigma_i(C_p(A_{n,i}, B_{n,i}))}{\sigma_i(A_{n,i} + B_{n,i})}
-= \frac{\sigma_2(C_p(A_\varepsilon, B_\varepsilon))}{\sigma_2(A_\varepsilon + B_\varepsilon)},
-\]
-which diverges to $+\infty$ as $a \to +\infty$ and $\varepsilon \downarrow 0$.
+Because functional calculus acts blockwise on direct sums and $C_p(t I, t I) = 2 t I$, the ordered singular values of both $A_{n,i} + B_{n,i}$ and $C_p(A_{n,i}, B_{n,i})$ place the second singular value of the $2 \times 2$ block at index $i$. Consequently, $\sigma_i(C_p(A_{n,i}, B_{n,i})) / \sigma_i(A_{n,i} + B_{n,i}) = \sigma_2(C_p(A_\varepsilon, B_\varepsilon)) / \sigma_2(A_\varepsilon + B_\varepsilon) \to +\infty$.
 
-\emph{Part~(3).} Fix $p > 1$, $n \ge 1$, and $1 \le i \le n$. For $M > 1$, set $A = M I_n \succ 0$ and $B = I_n \succ 0$. Then $C_p(A, B) = (M^p + M^{1-p}) I_n$ and $A + B = (M + 1) I_n$, so for every $1 \le i \le n$,
-\[
-\frac{\sigma_i(C_p(A, B))}{\sigma_i(A + B)} = \frac{M^p + M^{1-p}}{M + 1} > \frac{M^p}{2 M} = \frac{1}{2} M^{p-1} \to +\infty \qquad (M \to +\infty).
-\]
+\emph{Part~(3).} Fix $p > 1$, $n \ge 1$, and $1 \le i \le n$. For $M > 1$, setting $A = M I_n \succ 0$ and $B = I_n \succ 0$ yields $\sigma_i(C_p(A, B)) / \sigma_i(A + B) = (M^p + M^{1-p}) / (M + 1) > \frac{1}{2} M^{p-1} \to +\infty$.
 
-\emph{Part~(4).} Let $U_2 = \frac{1}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix} \in O(2, \Q)$ (symmetric orthogonal, $U_2^2 = I_2$). Set $A = \diag(200^2, 1) = \diag(40000, 1)$ and $B = U_2 \diag(26^2, 1) U_2 = \begin{pmatrix} 244 & 324 \\ 324 & 433 \end{pmatrix}$. Direct matrix multiplication verifies $A^{1/2} = \diag(200, 1)$ and $B^{1/2} = U_2 \diag(26, 1) U_2 = \begin{pmatrix} 10 & 12 \\ 12 & 17 \end{pmatrix}$ satisfy $(A^{1/2})^2 = A$ and $(B^{1/2})^2 = B$, and Sylvester's criterion ($A_{11} > 0$, $\det A = 40000 > 0$; $B_{11} = 244 > 0$, $\det B = 676 > 0$; $B^{1/2}_{11} = 10 > 0$, $\det B^{1/2} = 26 > 0$) confirms strict positive definiteness of $A, B, A^{1/2}, B^{1/2}$. Computing explicitly gives
+\emph{Part~(4).} Let $U_2 = \frac{1}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix} \in O(2, \Q)$ (symmetric orthogonal, $U_2^2 = I_2$). Set $A = \diag(200^2, 1) = \diag(40000, 1)$ and $B = U_2 \diag(26^2, 1) U_2 = \begin{pmatrix} 244 & 324 \\ 324 & 433 \end{pmatrix}$. Direct matrix multiplication verifies $A^{1/2} = \diag(200, 1)$ and $B^{1/2} = U_2 \diag(26, 1) U_2 = \begin{pmatrix} 10 & 12 \\ 12 & 17 \end{pmatrix}$ satisfy $(A^{1/2})^2 = A$ and $(B^{1/2})^2 = B$, and Sylvester's criterion ($A_{11} > 0$, $\det A = 40000 > 0$; $B_{11} = 244 > 0$, $\det B = 676 > 0$; $B^{1/2}_{11} = 10 > 0$, $\det B^{1/2} = 26 > 0$) confirms strict positive definiteness. Computing explicitly gives
 \[
 C_{1/2}(A, B) = \begin{pmatrix} 4000 & 2412 \\ 2412 & 34 \end{pmatrix}, \qquad
 A + B = \begin{pmatrix} 40244 & 324 \\ 324 & 434 \end{pmatrix}.
@@ -273,67 +304,21 @@ p_S(432) = 432^2 - 40678 \cdot 432 + 17360920 = -25352 < 0,
 \qquad
 p_S(431) = 14463 > 0,
 \]
-with $\Tr(S) = 40678 > 862$. Hence the eigenvalues of $S$ satisfy $431 < \lambda_2(S) < 432 < \lambda_1(S)$. Similarly, $p_S(40247) > 0$ and $\Tr(S) < 2 \cdot 40247$ imply $\lambda_1(S) < 40247$. For the symmetric matrix $C = C_{1/2}(A, B)$,
-\[
-p_C(-1105) = (-1105)^2 - 4034(-1105) + (4000 \cdot 34 - 2412^2) = -3149 < 0,
-\]
-and $p_C(-1106) = 3096 > 0$.
-Hence $C$ has one eigenvalue $\lambda_2(C) \in (-1106, -1105)$ and, since $\Tr(C) = 4034$, its other eigenvalue satisfies $\lambda_1(C) = 4034 - \lambda_2(C) \in (5139, 5140)$. Therefore $\sigma_2(C) = |\lambda_2(C)| \in (1105, 1106)$ and $\sigma_1(C) \in (5139, 5140)$. Consequently, $\sigma_2(C) > 1105 > 432 > \sigma_2(S)$ and $\sigma_2(C)/\sigma_2(S) > 1105/432 > 5/2$. Finally, $2 \cdot 50000 = 100000 > 40247 > \sigma_1(S) > \sigma_1(C)$ and $2 \cdot 1 = 2 < 431 < \sigma_2(S) < \sigma_2(C)$, so the block lift~\eqref{eq:lift} with $M_{\mathrm{hi}} = 50000$ and $\delta = 1$ yields a pure-integer positive-definite witness for every $n \ge 2$ and every $2 \le i \le n$. The additional exact rational witnesses for $p \in \{1/3, 1/4, 2/5, 3/2, 2\}$ are listed in Appendix~\ref{app:witnesses}.
+with $\Tr(S) = 40678 > 862$, so $431 < \lambda_2(S) < 432 < \lambda_1(S) < 40247$ (using $p_S(40247) > 0$ and $\Tr(S) < 2 \cdot 40247$). For $C = C_{1/2}(A, B)$,
+\begin{align*}
+p_C(-1105) &= (-1105)^2 - 4034(-1105) + (4000 \cdot 34 - 2412^2) = -3149 < 0, \\
+p_C(-1106) &= 3096 > 0.
+\end{align*}
+Hence $C$ has eigenvalues $\lambda_2(C) \in (-1106, -1105)$ and $\lambda_1(C) = 4034 - \lambda_2(C) \in (5139, 5140)$, so $\sigma_2(C) = |\lambda_2(C)| \in (1105, 1106)$ and $\sigma_1(C) \in (5139, 5140)$. Thus $\sigma_2(C) > 1105 > 432 > \sigma_2(S)$ and $\sigma_2(C)/\sigma_2(S) > 1105/432 > 5/2$. Finally, $2 \cdot 50000 = 100000 > 40247 > \sigma_1(S) > \sigma_1(C)$ and $2 \cdot 1 = 2 < 431 < \sigma_2(S) < \sigma_2(C)$, so the block lift~\eqref{eq:lift} with $M_{\mathrm{hi}} = 50000$ and $\delta = 1$ yields a pure-integer witness for every $n \ge 2$ and every $2 \le i \le n$. The additional exact rational witnesses for $p \in \{1/3, 1/4, 2/5, 3/2, 2\}$ are listed in Appendix~\ref{app:witnesses}.
 \end{proof}
 
-\section{Sharp Shifted-Index Phase Transition: Proof of \texorpdfstring{Theorem~\ref{thm:shifted}}{Theorem 1.2}}\label{sec:shifted}
+\section{Exact Exponent Phase Transition: Proof of \texorpdfstring{Theorem~\ref{thm:exponent-phase}}{Theorem 1.2}}\label{sec:exponents}
 
-\begin{proof}[Proof of Theorem~\ref{thm:shifted}]
-\emph{Part~(1): Unbounded blow-up for $j \ge 2$, $1 \le i \le 2j - 2$, and every $n \ge \max(i, j)$.}
-Fix $j \ge 2$, $1 \le i \le 2j - 2$, $n \ge \max(i, j)$, and $p \in (0, 1)$. Set $k := \max(1, i - j + 1)$ and $m := j - 1 - k$. Because $i \le 2j - 2$, we have $1 \le k \le j - 1$, $m \ge 0$, and $d := m + 2k = j - 1 + k = \max(i, j) \le n$. For any $2 \times 2$ strictly positive-definite pair $(A_\varepsilon, B_\varepsilon)$ from Theorem~\ref{thm:main-ak4}(2) with $\sigma_2(C_p(A_\varepsilon, B_\varepsilon)) > \sigma_2(A_\varepsilon + B_\varepsilon)$, choose $M_{\mathrm{hi}} > \frac{1}{2}\max\{\sigma_1(A_\varepsilon + B_\varepsilon), \sigma_1(C_p(A_\varepsilon, B_\varepsilon))\}$ and $0 < \delta < \frac{1}{2}\min\{\sigma_2(A_\varepsilon + B_\varepsilon), \sigma_2(C_p(A_\varepsilon, B_\varepsilon))\}$, and form the block direct sum in $\M_n^+(\C)$:
+We first prove the self-contained operator-norm bound $\|K_r(A, B)\|_\infty \le \|A + B\|_\infty$ for
 \[
-\widetilde{A} := M_{\mathrm{hi}} I_m \oplus \Biggl(\bigoplus_{r=1}^{k} A_\varepsilon\Biggr) \oplus \delta I_{n - d}, \qquad
-\widetilde{B} := M_{\mathrm{hi}} I_m \oplus \Biggl(\bigoplus_{r=1}^{k} B_\varepsilon\Biggr) \oplus \delta I_{n - d}.
+K_r(A, B) := B^{(1-r)/2} A^r B^{(1-r)/2} + A^{(1-r)/2} B^r A^{(1-r)/2} \qquad (r \in [0, 1)),
 \]
-The ordered singular values of $\widetilde{A} + \widetilde{B}$ consist of $m$ copies of $2 M_{\mathrm{hi}}$, followed by $k$ copies of $\sigma_1(A_\varepsilon + B_\varepsilon)$, followed by $k$ copies of $\sigma_2(A_\varepsilon + B_\varepsilon)$, followed by $n - d$ copies of $2\delta$. Because $m + k = j - 1$ and $k \ge 1$, the $j$-th singular value is
-\[
-\sigma_j(\widetilde{A} + \widetilde{B}) = \sigma_2(A_\varepsilon + B_\varepsilon).
-\]
-Likewise, $C_p(\widetilde{A}, \widetilde{B}) = 2 M_{\mathrm{hi}} I_m \oplus \bigl(\bigoplus_{r=1}^{k} C_p(A_\varepsilon, B_\varepsilon)\bigr) \oplus 2\delta I_{n - d}$ has $m + 2k = d = \max(i, j) \ge i$ singular values at least as large as $\sigma_2(C_p(A_\varepsilon, B_\varepsilon))$ (since $\sigma_1(C_p) \ge \sigma_2(C_p)$ and $2 M_{\mathrm{hi}} > \sigma_1(C_p)$). Therefore
-\[
-\sigma_i\bigl(C_p(\widetilde{A}, \widetilde{B})\bigr)
-\ge \sigma_d\bigl(C_p(\widetilde{A}, \widetilde{B})\bigr)
-= \sigma_2\bigl(C_p(A_\varepsilon, B_\varepsilon)\bigr),
-\]
-so $\sigma_i(C_p(\widetilde{A}, \widetilde{B})) / \sigma_j(\widetilde{A} + \widetilde{B}) \ge \sigma_2(C_p(A_\varepsilon, B_\varepsilon)) / \sigma_2(A_\varepsilon + B_\varepsilon) \to +\infty$ by Theorem~\ref{thm:main-ak4}(2). (In particular, at the boundary $i = 2j - 2$ and $n = 2j - 2$, this simplifies to the $(j - 1)$-fold direct sum $\bigoplus_{r=1}^{j-1} (A_\varepsilon, B_\varepsilon)$.)
-
-\emph{Part~(2): Uniform upper bound for $j \ge 1$ and $i \ge 2j - 1$.}
-Fix $n \ge i \ge 2j - 1$, $p \in (0, 1)$, and $A, B \in \M_n^+(\C)$. The lower bound $K(i, j; p) \ge 1$ is immediate from $A = B = I_n$ (for which $C_p(I_n, I_n) = 2 I_n = A + B$, so $\sigma_i(C_p) = \sigma_j(A + B) = 2$). For the upper bound, monotonicity of singular values and Weyl's additive singular-value inequality~\cite[Problem~III.6.5]{Bhatia1997} give
-\[
-\sigma_i\bigl(C_p(A, B)\bigr)
-\le \sigma_{2j-1}\bigl(A^p B^{1-p} + B^p A^{1-p}\bigr)
-\le \sigma_j(A^p B^{1-p}) + \sigma_j(B^p A^{1-p}).
-\]
-By Ando's matrix Young inequality for individual singular values~\cite{Ando1995}, for every $1 \le j \le n$ and every $p \in (0, 1)$,
-\[
-\sigma_j(A^p B^{1-p}) \le \lambda_j\bigl(p A + (1 - p) B\bigr), \qquad
-\sigma_j(B^p A^{1-p}) \le \lambda_j\bigl(p B + (1 - p) A\bigr).
-\]
-Since $A, B \ge 0$, we have the L\"owner bounds $p A + (1 - p) B \le \max(p, 1 - p)(A + B)$ and $p B + (1 - p) A \le \max(p, 1 - p)(A + B)$. By Weyl's monotonicity theorem,
-\[
-\sigma_j(A^p B^{1-p}) + \sigma_j(B^p A^{1-p})
-\le 2 \max(p, 1 - p)\, \lambda_j(A + B)
-= 2 \max(p, 1 - p)\, \sigma_j(A + B).
-\]
-This holds for all $A, B \in \M_n^+(\C)$ (including when $\sigma_j(A + B) = 0$) and yields $K(i, j; p) \le 2\max(p, 1 - p) < 2$. At $p = 1/2$, $2\max(1/2, 1/2) = 1$, giving $K(i, j; 1/2) = 1$ (recovering the shifted midpoint bound from~\cite{BhatiaKittaneh1990} directly). At $j = 1$, $\sigma_i(C_p(A, B)) \le \sigma_1(C_p(A, B)) \le \sigma_1(A + B)$ by Theorem~\ref{thm:main-ak4}(1), so $K(i, 1; p) = 1$ for all $i \ge 1$ and $p \in (0, 1)$.
-\end{proof}
-
-\begin{remark}
-Whether $K(2j - 1, j; p) = 1$ holds for all $p \in (0, 1) \setminus \{1/2\}$ and $j \ge 2$ remains an intriguing open question; Theorem~\ref{thm:shifted} pins down $K(2j - 1, j; p) \in [1, 2\max(p, 1 - p)]$ while proving that every smaller index $i \le 2j - 2$ explodes to $+\infty$ already in dimension $n = \max(i, j)$.
-\end{remark}
-
-\section{Universal Geometric-Mean Ceiling: Proof of \texorpdfstring{Theorem~\ref{thm:geom-mean}}{Theorem 1.3}}\label{sec:geom}
-
-For $r \in [0, 1)$ and $A, B \in \M_n^+(\C)$, define the positive semidefinite operator
-\[
-K_r(A, B) := B^{(1-r)/2} A^r B^{(1-r)/2} + A^{(1-r)/2} B^r A^{(1-r)/2}.
-\]
-We first prove the operator-norm bound $\|K_r(A, B)\|_\infty \le \|A + B\|_\infty$ for all $r \in [0, 1)$ in two self-contained lemmas.
+split into two elementary lemmas, and then establish the $j = 2$ upper bound~\eqref{eq:j2-universal}, the universal geometric-mean ceiling~\eqref{eq:geom-mean}, and the tilted-plane singular-$2\times 2$ sharpness theorem~\eqref{eq:j3-sharp-exp}.
 
 \begin{lemma}[Elementary L\"owner-Heinz proof for {$r \in [0, 1/2]$}]\label{lem:Kr-small}
 For every $n \ge 1$, every $A, B \in \M_n^+(\C)$, and every $r \in [0, 1/2]$,
@@ -343,20 +328,12 @@ For every $n \ge 1$, every $A, B \in \M_n^+(\C)$, and every $r \in [0, 1/2]$,
 \end{lemma}
 
 \begin{proof}
-If $A + B = 0$, both sides vanish. By homogeneity we may assume $\|A + B\|_\infty \le 1$, i.e., $0 \le A, B \le I_n$ and $A \le I_n - B$, $B \le I_n - A$. Since $0 \le r \le 1$, L\"owner-Heinz operator monotonicity of $x \mapsto x^r$ gives
-\[
-A^r \le (I_n - B)^r, \qquad B^r \le (I_n - A)^r.
-\]
-Conjugating by $B^{(1-r)/2}$ and $A^{(1-r)/2}$ (which commute with $I_n - B$ and $I_n - A$, respectively) yields
+If $A + B = 0$, both sides vanish. By homogeneity assume $\|A + B\|_\infty \le 1$, so $0 \le A, B \le I_n$ and $A \le I_n - B$, $B \le I_n - A$. Since $r \in [0, 1]$, L\"owner-Heinz monotonicity of $x \mapsto x^r$ gives $A^r \le (I_n - B)^r$ and $B^r \le (I_n - A)^r$. Conjugating by $B^{(1-r)/2}$ and $A^{(1-r)/2}$ (which commute with $I_n - B$ and $I_n - A$) yields
 \[
 B^{(1-r)/2} A^r B^{(1-r)/2} \le B^{1-r}(I_n - B)^r, \qquad
 A^{(1-r)/2} B^r A^{(1-r)/2} \le A^{1-r}(I_n - A)^r.
 \]
-For every scalar $x \in [0, 1]$, Young's inequality gives $x^{1-r}(1 - x)^r \le (1 - r)x + r(1 - x) = (1 - 2r)x + r$. By functional calculus on $0 \le A, B \le I_n$,
-\[
-K_r(A, B) \le (1 - 2r)(A + B) + 2 r I_n.
-\]
-Because $r \in [0, 1/2]$, we have $1 - 2r \ge 0$, so $A + B \le I_n$ implies $K_r(A, B) \le (1 - 2r)I_n + 2 r I_n = I_n$. Hence $\|K_r(A, B)\|_\infty \le 1$.
+For every scalar $x \in [0, 1]$, Young's inequality gives $x^{1-r}(1 - x)^r \le (1 - r)x + r(1 - x) = (1 - 2r)x + r$. By functional calculus on $0 \le A, B \le I_n$, $K_r(A, B) \le (1 - 2r)(A + B) + 2 r I_n$. Because $1 - 2r \ge 0$ and $A + B \le I_n$, we conclude $K_r(A, B) \le (1 - 2r)I_n + 2 r I_n = I_n$, hence $\|K_r(A, B)\|_\infty \le 1$.
 \end{proof}
 
 \begin{lemma}[Self-contained rank-one variational proof for {$r \in [1/2, 1)$}]\label{lem:Kr-large}
@@ -367,15 +344,15 @@ For every $n \ge 1$, every $A, B \in \M_n^+(\C)$, and every $r \in [1/2, 1)$,
 \end{lemma}
 
 \begin{proof}
-This is the $k = 1$ ($W = 0$) specialization of the variational argument in~\cite{TianXu2026}; we include the short self-contained proof for completeness. By continuity from $A + \varepsilon I_n, B + \varepsilon I_n$ ($\varepsilon \downarrow 0$), assume $A, B \succ 0$. Set $X = A^r$, $Y = B^r$, $q = 1/r \in (1, 2]$, and $\theta = (1 - r)/(2r) = (q - 1)/2 \in (0, 1/2]$, so $A + B = X^q + Y^q$ and $K_r(A, B) = Y^\theta X Y^\theta + X^\theta Y X^\theta$. Define
+By continuity from $A + \varepsilon I_n, B + \varepsilon I_n$ ($\varepsilon \downarrow 0$), assume $A, B \succ 0$. Set $X = A^r$, $Y = B^r$, $q = 1/r \in (1, 2]$, and $\theta = (1 - r)/(2r) = (q - 1)/2 \in (0, 1/2]$, so $A + B = X^q + Y^q$ and $K_r(A, B) = Y^\theta X Y^\theta + X^\theta Y X^\theta$. Define
 \[
 M := \frac{X + Y}{2}, \qquad T := M^\theta, \qquad S_s := \frac{X^s + Y^s}{2},
 \]
 and the Jensen differences $G := S_q - M^q$, $J := T^2 - S_{2\theta}$, $D := T - S_\theta$. Since $1 < q \le 2$ and $0 < \theta \le 2\theta \le 1$, operator convexity of $x^q$ and operator concavity of $x^{2\theta}, x^\theta$ give $G \ge 0$, $J \ge 0$, and $0 \le D \le T$.
 
-By homogeneity, normalize $\lambda_1(M) = 1$, so $0 \prec M \le I_n$, $0 \prec T \le I_n$, and $V := I_n - M \ge 0$. Let $e_1$ be a unit eigenvector of $M$ with $M e_1 = e_1$ (hence $T e_1 = e_1$), and set $Q := e_1 e_1^*$. Fix any unit vector $u \in \C^n$ and put $P := u u^*$; we must prove $\frac{1}{2}\Tr(P K_r) \le \lambda_1(S_q)$ (since $2 S_q = A + B$).
+By homogeneity, normalize $\lambda_1(M) = 1$, so $0 \prec M \le I_n$, $0 \prec T \le I_n$, and $V := I_n - M \ge 0$. Let $e_1$ be a unit eigenvector of $M$ with $M e_1 = e_1$ (hence $T e_1 = e_1$), and set $Q := e_1 e_1^*$. Fix any unit vector $u \in \C^n$ and put $P := u u^*$; we prove $\frac{1}{2}\Tr(P K_r) \le \lambda_1(S_q)$ (since $2 S_q = A + B$).
 
-For Hermitian $H$, define $E(H) := \Tr(P H^2) - \Tr(P H M H) = \Tr(P H V H) = \|V^{1/2} H u\|_2^2 \ge 0$. Applying this to $X^\theta, Y^\theta$ and using the identity $X^\theta M X^\theta + Y^\theta M Y^\theta = S_q + \frac{1}{2} K_r$ together with $\lambda_1(S_q) \ge \Tr(Q S_q)$ gives
+For Hermitian $H$, define $E(H) := \Tr(P H^2) - \Tr(P H M H) = \Tr(P H V H) = \|V^{1/2} H u\|_2^2 \ge 0$. Applying this to $X^\theta, Y^\theta$ and using $X^\theta M X^\theta + Y^\theta M Y^\theta = S_q + \frac{1}{2} K_r$ together with $\lambda_1(S_q) \ge \Tr(Q S_q)$ gives
 \[
 \lambda_1(S_q) - \frac{1}{2}\Tr(P K_r)
 \ge \Tr\bigl((Q + P) S_q\bigr) - 2\Tr(P S_{2\theta}) + E(X^\theta) + E(Y^\theta).
@@ -389,16 +366,12 @@ and hence
 \lambda_1(S_q) - \frac{1}{2}\Tr(P K_r)
 \ge \Tr\bigl((Q - P) T^2\bigr) + \Tr\bigl((Q + P) G\bigr) + 2\Tr(P J) - 2 E(D).
 \end{equation}
-Set $b := \max_{x \in [0, 1]} (1 - x) x^\theta = \theta^\theta / (1 + \theta)^{1+\theta}$. Since $0 < \theta \le 1/2$, we have $\theta^\theta < 1$, so $(1 + \theta) b < 1$ and $2\theta b < 2\theta/(1 + \theta) \le 2/3 < 1$. By functional calculus on $0 \prec M \le I_n$, $V = I_n - M \le b M^{-\theta} = b T^{-1}$. Since $0 \le D \le T$, the positive contraction $T^{-1/2} D T^{-1/2}$ satisfies $(T^{-1/2} D T^{-1/2})^2 \le T^{-1/2} D T^{-1/2}$, i.e., $D T^{-1} D \le D$. Therefore
-\[
-E(D) = \Tr(P D V D) \le b \Tr(P D T^{-1} D) \le b \Tr(P D).
-\]
-Dropping $\Tr(Q G) \ge 0$ and $(1 - 2\theta b)\Tr(P G) \ge 0$ in~\eqref{eq:var-k1} yields
+Set $b := \max_{x \in [0, 1]} (1 - x) x^\theta = \theta^\theta / (1 + \theta)^{1+\theta}$. Since $0 < \theta \le 1/2$, we have $(1 + \theta) b = (\theta/(1+\theta))^\theta < 1$ and $2\theta b < 2\theta/(1 + \theta) \le 2/3 < 1$. By functional calculus on $0 \prec M \le I_n$, $V = I_n - M \le b M^{-\theta} = b T^{-1}$. Since $0 \le D \le T$, the positive contraction $T^{-1/2} D T^{-1/2}$ satisfies $(T^{-1/2} D T^{-1/2})^2 \le T^{-1/2} D T^{-1/2}$, i.e., $D T^{-1} D \le D$. Therefore $E(D) = \Tr(P D V D) \le b \Tr(P D T^{-1} D) \le b \Tr(P D)$. Dropping $\Tr(Q G) \ge 0$ and $(1 - 2\theta b)\Tr(P G) \ge 0$ in~\eqref{eq:var-k1} yields
 \[
 \lambda_1(S_q) - \frac{1}{2}\Tr(P K_r) \ge \Tr(Q T^2) - \Tr(P Z) = 1 - \Tr(P Z),
 \qquad Z := T^2 + 2(b D - J - \theta b G).
 \]
-It remains to show $Z \le I_n$. For $x > 0$, convexity of $s \mapsto x^s$ on $\theta < 2\theta < q = 1 + 2\theta$ gives the secant inequality $(x^{2\theta} - x^\theta)/\theta \le (x^q - x^{2\theta})/1$, i.e., $x^\theta \ge (1 + \theta) x^{2\theta} - \theta x^q$. Applying this to $X$ and $Y$, averaging, substituting $S_\theta = T - D$, $S_{2\theta} = T^2 - J$, $S_q = M^q + G$, and multiplying by $b > 0$ gives
+For $x > 0$, convexity of $s \mapsto x^s$ on $\theta < 2\theta < q = 1 + 2\theta$ gives $(x^{2\theta} - x^\theta)/\theta \le (x^q - x^{2\theta})/1$, i.e., $x^\theta \ge (1 + \theta) x^{2\theta} - \theta x^q$. Applying this to $X$ and $Y$, averaging, substituting $S_\theta = T - D$, $S_{2\theta} = T^2 - J$, $S_q = M^q + G$, and multiplying by $b > 0$ gives
 \[
 b D \le b T - (1 + \theta) b (T^2 - J) + \theta b (M^q + G).
 \]
@@ -413,52 +386,197 @@ Z \le T^2 + 2 b T(I_n - T) \le T^2 + 2 T(I_n - T) = I_n - (I_n - T)^2 \le I_n.
 Thus $\Tr(P Z) \le \Tr(P) = 1$, proving $\frac{1}{2}\Tr(P K_r) \le \lambda_1(S_q)$ for all unit $u$, hence $\|K_r(A, B)\|_\infty \le \|A + B\|_\infty$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:geom-mean}]
-\emph{Part~(1).} Fix $n \ge 1$, $1 \le j \le n$, $A, B \in \M_n^+(\C)$, and $p \in (0, 1)$. By adjoint symmetry $C_{1-p}(A, B) = C_p(A, B)^*$, assume $p \in [1/2, 1)$ and set $r = 2p - 1 \in [0, 1)$. Following the block factorization of Kittaneh and Ricard~\cite{KittanehRicard2025}, define the $n \times 2n$ and $2n \times n$ matrices
+We now prove the universal $j = 2$ exponent-$\min(p, 1 - p)$ upper bound across all dimensions $n \ge 2$.
+
+\begin{lemma}[Universal all-dimension $j = 2$ bound]\label{lem:j2-universal}
+For every $n \ge 2$, every $A, B \in \M_n^+(\C)$, and every $p \in (0, 1)$,
+\[
+\sigma_2\bigl(C_p(A, B)\bigr) \le 8\,\sigma_1(A + B)^{\min(p, 1 - p)}\,\sigma_2(A + B)^{\max(p, 1 - p)}.
+\]
+\end{lemma}
+
+\begin{proof}
+By adjoint symmetry $C_{1-p}(A, B) = C_p(A, B)^*$, assume $p \in (0, 1/2]$. If $\sigma_2(A + B) = 0$, then $\rank(A + B) \le 1$, so $A$ and $B$ are scalar multiples of the same rank-one projection, whence $\rank(C_p(A, B)) \le 1$ and $\sigma_2(C_p(A, B)) = 0$. Assume $\sigma_2(A + B) > 0$. By homogeneity, normalize $\sigma_1(A + B) = 1$ and write $\varepsilon := \sigma_2(A + B) \in (0, 1]$.
+
+By Weyl monotonicity on $0 \le A, B \le A + B$, we have $\lambda_1(A), \lambda_1(B) \le 1$ and $\lambda_2(A), \lambda_2(B) \le \varepsilon$. By symmetry between $A$ and $B$, assume $a := \lambda_1(A) \le b := \lambda_1(B)$. Since $1 = \|A + B\|_\infty \le a + b \le 2 b$, we have $1/2 \le b \le 1$. Write the spectral decompositions
+\[
+A = a\, v_A v_A^* + A_\perp, \qquad B = b\, v_B v_B^* + B_\perp,
+\]
+where $\|v_A\|_2 = \|v_B\|_2 = 1$, $A_\perp v_A = 0$, $B_\perp v_B = 0$, and $0 \le A_\perp, B_\perp \le \varepsilon I_n$. Adjusting the phase of $v_B$ without changing $v_B v_B^*$, assume $c := \langle v_A, v_B \rangle \in [0, 1]$ and set $s := \sqrt{1 - c^2} \in [0, 1]$. Because $a v_A v_A^* + b v_B v_B^* \le A + B$, Weyl monotonicity and Lemma~\ref{lem:rank1}(1) give
+\[
+a b s^2 = \sigma_1(a v_A v_A^* + b v_B v_B^*)\,\sigma_2(a v_A v_A^* + b v_B v_B^*) \le 1 \cdot \varepsilon = \varepsilon.
+\]
+
+Because $A_\perp v_A = 0$ and $B_\perp v_B = 0$, we have $A^{1-p} = a^{1-p} v_A v_A^* + A_\perp^{1-p}$ and $B^{1-p} = b^{1-p} v_B v_B^* + B_\perp^{1-p}$. Substituting only for the $(1 - p)$-powers yields
+\[
+C_p(A, B) = X + Y + E,
+\]
+where
+\[
+X := b^{1-p}(A^p v_B) v_B^*, \qquad
+Y := a^{1-p}(B^p v_A) v_A^*, \qquad
+E := A^p B_\perp^{1-p} + B^p A_\perp^{1-p}.
+\]
+Since $\|A^p\|_\infty, \|B^p\|_\infty \le 1$ and $\|A_\perp^{1-p}\|_\infty, \|B_\perp^{1-p}\|_\infty \le \varepsilon^{1-p}$, we have $\|E\|_\infty \le 2\varepsilon^{1-p}$. By Weyl's additive singular-value inequality~\cite[Problem~III.6.5]{Bhatia1997},
+\[
+\sigma_2\bigl(C_p(A, B)\bigr) \le \sigma_2(X + Y) + \|E\|_\infty \le \sigma_2(X + Y) + 2\varepsilon^{1-p}.
+\]
+We now bound $\sigma_2(X + Y)$ in two exhaustive cases:
+
+\emph{Case 1: $a \le 2\varepsilon$.} Because $\rank(X) \le 1$, Weyl's inequality gives
+\[
+\sigma_2(X + Y) \le \sigma_2(X) + \sigma_1(Y) = a^{1-p}\,\|B^p v_A\|_2 \le a^{1-p} \le (2\varepsilon)^{1-p} \le 2\varepsilon^{1-p},
+\]
+so $\sigma_2(C_p(A, B)) \le 4\varepsilon^{1-p} < 8\varepsilon^{1-p}$.
+
+\emph{Case 2: $a > 2\varepsilon$.} Since $b \ge 1/2$ and $a b s^2 \le \varepsilon$, we have $s^2 \le \varepsilon / (a b) < 1$, so $c = \sqrt{1 - s^2} > 0$. Set $x_1 := b^{1-p} A^p v_B$ and $x_2 := a^{1-p} B^p v_A$. Choose unit vectors $w \perp v_B$ and $\tilde{w} \perp v_A$ such that $v_A = c v_B + s w$ and $v_B = c v_A + s \tilde{w}$ (if $s = 0$, choose any unit vectors). Then $X + Y = x_1 v_B^* + x_2 v_A^* = g_1 v_B^* + g_2 w^*$, where $g_1 := x_1 + c x_2$ and $g_2 := s x_2$. For any scalar $\lambda \in \R$, the rank-one matrix $F := g_1 (v_B + \lambda w)^*$ satisfies $(X + Y) - F = (g_2 - \lambda g_1) w^*$, so Weyl's inequality gives
+\[
+\sigma_2(X + Y) \le \|g_2 - \lambda g_1\|_2.
+\]
+Using $A^p = a^p v_A v_A^* + A_\perp^p$ and $B^p = b^p v_B v_B^* + B_\perp^p$, write $x_1 = \alpha_1 v_A + r_1$ and $x_2 = \alpha_2 v_B + r_2 = c\alpha_2 v_A + s\alpha_2 \tilde{w} + r_2$, where
+\[
+\alpha_1 := c\, a^p b^{1-p} > 0, \qquad \alpha_2 := c\, a^{1-p} b^p > 0, \qquad
+r_1 := b^{1-p} A_\perp^p v_B, \qquad r_2 := a^{1-p} B_\perp^p v_A.
+\]
+Since $A_\perp^p v_A = 0$ and $\|v_B - c v_A\|_2 = s$, we have $\|r_1\|_2 \le b^{1-p} \varepsilon^p s$; similarly $\|r_2\|_2 \le a^{1-p} \varepsilon^p s$. Now choose $\lambda := \frac{s c \alpha_2}{\alpha_1 + c^2 \alpha_2}$. Direct algebra cancels the $v_A$ component identically:
+\[
+g_2 - \lambda g_1
+= \frac{s^2 \alpha_1 \alpha_2}{\alpha_1 + c^2 \alpha_2}\,\tilde{w}
+- \frac{s c \alpha_2}{\alpha_1 + c^2 \alpha_2}\, r_1
++ \frac{s \alpha_1}{\alpha_1 + c^2 \alpha_2}\, r_2.
+\]
+Using $\alpha_1 + c^2 \alpha_2 > \alpha_1 > 0$, $a b s^2 \le \varepsilon$, $a > 2\varepsilon$, $b \ge 1/2$, and $p \in (0, 1/2]$, we bound the three terms by the triangle inequality:
+\begin{align*}
+\frac{s^2 \alpha_1 \alpha_2}{\alpha_1 + c^2 \alpha_2}
+&\le s^2 \alpha_2 = c (a b s^2) a^{-p} b^{p - 1}
+\le \varepsilon (2\varepsilon)^{-p} (1/2)^{p-1}
+= 2 \cdot 4^{-p}\,\varepsilon^{1-p} < 2\varepsilon^{1-p}, \\
+\frac{s c \alpha_2}{\alpha_1 + c^2 \alpha_2}\,\|r_1\|_2
+&\le s\,\frac{\alpha_2}{\alpha_1}\, b^{1-p} \varepsilon^p s
+= (a b s^2)\, a^{-2p} b^{p - 1} \varepsilon^p \\
+&\le \varepsilon (2\varepsilon)^{-2p} (1/2)^{p - 1} \varepsilon^p
+= 2 \cdot 8^{-p}\,\varepsilon^{1-p} < 2\varepsilon^{1-p}, \\
+\frac{s \alpha_1}{\alpha_1 + c^2 \alpha_2}\,\|r_2\|_2
+&\le s\,\|r_2\|_2 \le (a b s^2) a^{-p} b^{-1} \varepsilon^p
+\le \varepsilon (2\varepsilon)^{-p} \cdot 2 \cdot \varepsilon^p
+= 2 \cdot 2^{-p}\,\varepsilon < 2\varepsilon^{1-p}.
+\end{align*}
+Summing with $\|E\|_\infty \le 2\varepsilon^{1-p}$ yields $\sigma_2(C_p(A, B)) < 8\varepsilon^{1-p}$ for every $p \in (0, 1/2]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exponent-phase}]
+\emph{Universal geometric-mean ceiling~\eqref{eq:geom-mean} and Part~(1).} Fix $n \ge 1$, $1 \le j \le n$, $A, B \in \M_n^+(\C)$, and $p \in (0, 1)$. By adjoint symmetry, assume $p \in [1/2, 1)$ and set $r = 2p - 1 \in [0, 1)$. Following the block factorization of Kittaneh and Ricard~\cite{KittanehRicard2025}, define
 \[
 \mathcal{R} := \begin{pmatrix} A^{1/2} & B^{1/2} \end{pmatrix}, \qquad
 \mathcal{T} := \begin{pmatrix} A^{p - 1/2} B^{1-p} \\ B^{p - 1/2} A^{1-p} \end{pmatrix}.
 \]
-Then $\mathcal{R}\mathcal{T} = C_p(A, B)$, $\mathcal{R}\mathcal{R}^* = A + B$, and $\mathcal{T}^*\mathcal{T} = B^{1-p} A^{2p-1} B^{1-p} + A^{1-p} B^{2p-1} A^{1-p} = K_r(A, B)$.
-
-Let $u_1, \dots, u_n$ be an orthonormal eigenbasis of $A + B$ ordered so that $(A + B) u_k = \sigma_k(A + B) u_k$, and let $Q_j$ denote the orthogonal projection onto $\operatorname{span}\{u_j, \dots, u_n\}$. Then $\rank\bigl((I_n - Q_j) C_p(A, B)\bigr) \le \rank(I_n - Q_j) = j - 1$, so $\sigma_j\bigl((I_n - Q_j) C_p(A, B)\bigr) = 0$. Applying Weyl's additive singular-value inequality~\cite[Problem~III.6.5]{Bhatia1997} to $C_p(A, B) = (I_n - Q_j) C_p(A, B) + Q_j C_p(A, B)$ gives
+Then $\mathcal{R}\mathcal{T} = C_p(A, B)$, $\mathcal{R}\mathcal{R}^* = A + B$, and $\mathcal{T}^*\mathcal{T} = K_r(A, B)$. Let $u_1, \dots, u_n$ be an orthonormal eigenbasis of $A + B$ with $(A + B) u_k = \sigma_k(A + B) u_k$, and let $Q_j$ be the orthogonal projection onto $\operatorname{span}\{u_j, \dots, u_n\}$. Since $\rank((I_n - Q_j) C_p(A, B)) \le j - 1$, we have $\sigma_j((I_n - Q_j) C_p(A, B)) = 0$, so Weyl's inequality~\cite[Problem~III.6.5]{Bhatia1997} yields
 \[
 \sigma_j\bigl(C_p(A, B)\bigr)
 \le \sigma_j\bigl((I_n - Q_j) C_p(A, B)\bigr) + \sigma_1\bigl(Q_j C_p(A, B)\bigr)
 = \bigl\| (Q_j \mathcal{R}) \mathcal{T} \bigr\|_\infty
 \le \| Q_j \mathcal{R} \|_\infty \, \| \mathcal{T} \|_\infty.
 \]
-Now $\|Q_j \mathcal{R}\|_\infty^2 = \|Q_j \mathcal{R}\mathcal{R}^* Q_j\|_\infty = \|Q_j (A + B) Q_j\|_\infty = \sigma_j(A + B)$, while $\|\mathcal{T}\|_\infty^2 = \|\mathcal{T}^*\mathcal{T}\|_\infty = \|K_r(A, B)\|_\infty \le \|A + B\|_\infty = \sigma_1(A + B)$ by Lemmas~\ref{lem:Kr-small} and~\ref{lem:Kr-large}. Taking square roots yields~\eqref{eq:geom-mean}.
+Now $\|Q_j \mathcal{R}\|_\infty^2 = \|Q_j(A + B)Q_j\|_\infty = \sigma_j(A + B)$, while $\|\mathcal{T}\|_\infty^2 = \|K_r(A, B)\|_\infty \le \sigma_1(A + B)$ by Lemmas~\ref{lem:Kr-small} and~\ref{lem:Kr-large}. Taking square roots yields~\eqref{eq:geom-mean}. Setting $j = 1$ gives Part~(1) ($\alpha^*(n, 1, p) = 0$), and $A = B = I_n$ attains equality with constant $1$ for every $n, j, p$.
 
-To verify sharpness of the exponent $1/2$ at $p = 1/2$ for every $j \ge 2$, apply Lemma~\ref{lem:rank1} with $b = 1$: $\sigma_1(A + B) = a(1 + O(a^{-1}))$, $\sigma_2(A + B) = (1 - c^2)(1 + O(a^{-1}))$, and $\sigma_2(C_{1/2}) = c(1 - c)\sqrt{a}$, so
+At $p = 1/2$, Lemma~\ref{lem:rank1} with $b = 1$ gives the limit $\sigma_2(C_{1/2}) / \sqrt{\sigma_1(A + B)\sigma_2(A + B)} \to c\sqrt{(1 - c)/(1 + c)}$ as $a \to +\infty$; maximizing over $c \in (0, 1)$ yields $c = (\sqrt{5} - 1)/2 = \phi^{-1}$ and asymptotic constant $\phi^{-5/2} \approx 0.300283$.
+
+\emph{Part~(2).} The upper bound~\eqref{eq:j2-universal} is Lemma~\ref{lem:j2-universal}, giving $\alpha^*(n, 2, p) \le \min(p, 1 - p)$. For the lower bound, Lemma~\ref{lem:rank1} with $b = 1$, $c = 1/\sqrt{2}$ gives $\sigma_1(A + B) = a(1 + o(1))$, $\sigma_2(A + B) = \frac{1}{2}(1 + o(1))$, and $\sigma_2(C_p) = \Theta(a^{\min(p, 1-p)})$ as $a \to +\infty$; thus $\sigma_2(C_p) / (\sigma_1^\alpha \sigma_2^{1-\alpha}) = \Theta(a^{\min(p, 1-p) - \alpha}) \to +\infty$ for every $\alpha < \min(p, 1 - p)$. Perturbing by $\varepsilon I_2$ and appending $\delta I_{n-2}$ extends this to all $n \ge 2$, proving $\alpha^*(n, 2, p) = \min(p, 1 - p)$.
+
+\emph{Part~(3): Tilted-plane singular-$2 \times 2$ proof of $\alpha^*(n, j, p) = 1/2$ for all $p \in (0, 1)$, $n \ge 3$, $3 \le j \le n$.}
+The upper bound $\alpha^*(n, j, p) \le 1/2$ follows from~\eqref{eq:geom-mean}. For the lower bound, fix $p \in (0, 1)$. Set $R := \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$, and for $t \ge 1$ consider $A_0(t) := \diag(t, 1) \succ 0$ and $B_0(t) := R \diag(t, 1) R^T \succ 0$. At $t = 1$, $C_p(A_0(1), B_0(1)) = 2 I_2$ has determinant $4 > 0$. As $t \to +\infty$, $t^{-1} A_0(t) \to \diag(1, 0)$ and $t^{-1} B_0(t) \to v v^T$ with $v = (1/\sqrt{2}, 1/\sqrt{2})^T$, so by continuity and Lemma~\ref{lem:rank1}(2),
 \[
-\frac{\sigma_2(C_{1/2}(A, B))}{\sqrt{\sigma_1(A + B)\,\sigma_2(A + B)}}
-\longrightarrow c\sqrt{\frac{1 - c}{1 + c}} \qquad (a \to +\infty).
+t^{-2} \det C_p\bigl(A_0(t), B_0(t)\bigr) = \det C_p\bigl(t^{-1} A_0(t),\, t^{-1} B_0(t)\bigr) \longrightarrow -\frac{1}{4} < 0.
 \]
-Maximizing $c^2(1 - c)/(1 + c)$ on $(0, 1)$ gives $1 - c - c^2 = 0$, i.e., $c = (\sqrt{5} - 1)/2 = \phi^{-1}$, with maximum value $\phi^{-5/2} \approx 0.300283$. Perturbing by $\varepsilon I_2$ and lifting via~\eqref{eq:lift} extends this sharpness to every $j \ge 2$ and every $n \ge j$.
+By the intermediate value theorem, there exists $t_p > 1$ such that $M := C_p(A_0, B_0)$ satisfies $\det M = 0$, where $A_0 := A_0(t_p) \succ 0$ and $B_0 := B_0(t_p) \succ 0$. Moreover,
+\[
+\Tr(M) = \Tr\bigl(B_0^{(1-p)/2} A_0^p B_0^{(1-p)/2}\bigr) + \Tr\bigl(A_0^{(1-p)/2} B_0^p A_0^{(1-p)/2}\bigr) > 0,
+\]
+so $M \ne 0$ and therefore $\rank(M) = 1$. Its adjugate matrix $\adj(M)$ also has rank $1$, so $\adj(M) = u v^T$ for nonzero vectors $u, v \in \R^2$.
 
-\emph{Part~(2).} Consider the exact rational skew-symmetric matrix $K$ with $(K_{12}, K_{13}, K_{23}) = (-2/5, 3/10, 1)$ and its Cayley transform $U_3 = (I_3 - K)(I_3 + K)^{-1} \in SO(3, \Q)$:
+Since $A_0, B_0 \succ 0$ are invertible, $w_1 := B_0^p A_0^{1-p} u \ne 0$ and $w_2 := B_0^{1-p} A_0^p v \ne 0$. Choose a unit vector $k \in \R^2$ not orthogonal to either $w_1$ or $w_2$ (e.g., normalize $w_1/\|w_1\| \pm w_2/\|w_2\|$), so that $\gamma := \langle k, w_1 \rangle \langle k, w_2 \rangle \ne 0$. Let $k_\perp \in \R^2$ be a unit vector orthogonal to $k$, and for $\delta \in (0, \pi/2)$ let $U(\delta) \in SO(3, \R)$ fix $(k_\perp, 0)^T$ and rotate $\operatorname{span}\{(k, 0)^T, e_3\}$ by angle $\delta$. Define
+\[
+A_3 := \begin{pmatrix} A_0 & 0 \\ 0 & 0 \end{pmatrix}, \qquad
+B_3(\delta) := U(\delta) \begin{pmatrix} B_0 & 0 \\ 0 & 0 \end{pmatrix} U(\delta)^T.
+\]
+For every $s > 0$, expanding $U(\delta)\begin{pmatrix} B_0^s & 0 \\ 0 & 0 \end{pmatrix} U(\delta)^T$ in $(2 + 1)$ block form yields
+\[
+B_3(\delta)^s = \begin{pmatrix} B_0^s + O(\delta^2) & (\sin\delta)\, B_0^s k + O(\delta^3) \\ (\sin\delta)\, k^T B_0^s + O(\delta^3) & (\sin^2\delta)\, k^T B_0^s k \end{pmatrix}.
+\]
+Because $A_0, B_0 \succ 0$ and $((\cos\delta)k, \sin\delta)^T \notin \R^2 \times \{0\}$, we have $\ker(A_3 + B_3(\delta)) = \{0\}$, so $A_3 + B_3(\delta) \succ 0$. Clearly $\sigma_1(A_3 + B_3(\delta)) = \sigma_1(A_0 + B_0) + O(\delta) = \Theta(1)$, while the Rayleigh quotient on $e_3$ yields
+\[
+0 < \sigma_3\bigl(A_3 + B_3(\delta)\bigr) \le e_3^T \bigl(A_3 + B_3(\delta)\bigr) e_3 = (\sin^2\delta)\, k^T B_0 k \le (k^T B_0 k)\,\delta^2.
+\]
+On the other hand, setting $x := A_0^p B_0^{1-p} k$ and $y := A_0^{1-p} B_0^p k$,
+\[
+C_p\bigl(A_3, B_3(\delta)\bigr) = \begin{pmatrix} M + O(\delta^2) & \delta\, x + O(\delta^3) \\ \delta\, y^T + O(\delta^3) & 0 \end{pmatrix}.
+\]
+By the block determinant identity $\det\begin{pmatrix} N & x \\ y^T & 0 \end{pmatrix} = -y^T \adj(N) x$, we obtain
+\[
+\det C_p\bigl(A_3, B_3(\delta)\bigr) = -\delta^2\, y^T \adj(M)\, x + O(\delta^4) = -\delta^2\,\gamma + O(\delta^4),
+\]
+because $y^T u v^T x = \langle A_0^{1-p} B_0^p k, u \rangle \langle v, A_0^p B_0^{1-p} k \rangle$, which equals $\langle k, w_1 \rangle \langle k, w_2 \rangle = \gamma \ne 0$. Also $\sigma_1(C_p(A_3, B_3(\delta))) \le \sigma_1(A_3 + B_3(\delta)) = O(1)$, and since the leading block $\diag(M, 0)$ has rank $1$, Weyl's inequality gives $\sigma_2(C_p(A_3, B_3(\delta))) = O(\delta)$. Therefore
+\[
+\sigma_3\bigl(C_p(A_3, B_3(\delta))\bigr) = \frac{|\det C_p(A_3, B_3(\delta))|}{\sigma_1(C_p)\,\sigma_2(C_p)} = \frac{|\gamma|\,\delta^2 + O(\delta^4)}{O(1)\cdot O(\delta)} = \Omega(\delta).
+\]
+Consequently, for every $\alpha < 1/2$,
+\[
+\frac{\sigma_3(C_p(A_3, B_3(\delta)))}{\sigma_1(A_3 + B_3(\delta))^\alpha\,\sigma_3(A_3 + B_3(\delta))^{1 - \alpha}}
+= \Omega\bigl(\delta^{1 - 2(1 - \alpha)}\bigr) = \Omega\bigl(\delta^{2\alpha - 1}\bigr) \longrightarrow +\infty \qquad (\delta \downarrow 0).
+\]
+Perturbing $(A_3, B_3(\delta))$ by $\varepsilon I_3$ ($\varepsilon \downarrow 0$) enters the strictly positive-definite cone, and block lifting by $M_{\mathrm{hi}} I_{j-3} \oplus (\cdot) \oplus \eta I_{n-j}$ (with $2 M_{\mathrm{hi}} > \sigma_1$ and $2\eta < \sigma_3$) extends~\eqref{eq:j3-sharp-exp} to every $n \ge 3$ and every $3 \le j \le n$, proving $\alpha^*(n, j, p) = 1/2$.
+
+\emph{Explicit $3 \times 3$ rational witness $W_5$ ($p = 1/4$).} Consider the skew-symmetric matrix $K$ with $(K_{12}, K_{13}, K_{23}) = (-2/5, 3/10, 1)$ and its Cayley transform $U_3 = (I_3 - K)(I_3 + K)^{-1} \in SO(3, \Q)$:
 \[
 U_3 = \frac{1}{225}\begin{pmatrix} 175 & 20 & -140 \\ -140 & -7 & -176 \\ -20 & 224 & 7 \end{pmatrix}.
 \]
-Define $A = \diag(7^4, 20^4, 1^4) = \diag(2401, 160000, 1)$ and $B = U_3 \diag(20^4, 1^4, 7^4) U_3^T$. Both $A$ and $B$ are strictly positive definite over $\Q$ with exact rational fourth roots $A^{1/4} = \diag(7, 20, 1)$ and $B^{1/4} = U_3 \diag(20, 1, 7) U_3^T$. Let $S = A + B$, $C = C_{1/4}(A, B)$, and $G = C^T C$, and let $p_S(x) = \det(x I_3 - S)$ and $p_G(x) = \det(x I_3 - G)$ be their exact monic cubic characteristic polynomials over $\Q$ (each having three strictly positive real roots). Exact rational evaluation (Section~\ref{sec:verify} and Appendix~\ref{app:witnesses}) verifies:
+Set $A = \diag(7^4, 20^4, 1^4) = \diag(2401, 160000, 1)$ and $B = U_3 \diag(20^4, 1^4, 7^4) U_3^T$. Both are strictly positive definite over $\Q$ with exact rational fourth roots $A^{1/4} = \diag(7, 20, 1)$ and $B^{1/4} = U_3 \diag(20, 1, 7) U_3^T$. Let $S = A + B$, $C = C_{1/4}(A, B)$, and $G = C^T C$, with exact monic cubic characteristic polynomials $p_S, p_G \in \Q[x]$. Exact rational evaluation (Section~\ref{sec:verify} and Appendix~\ref{app:witnesses}) verifies:
 \begin{enumerate}
-\item $p_S(261000) > 0$, $p_S'(261000) > 0$, and $p_S''(261000) > 0$, so all eigenvalues of $S$ lie strictly below $261000$; hence $\sigma_1(S) < 261000$.
-\item $p_S(0) < 0$, $p_S(36) > 0$, $p_S(100000) < 0$, and $p_S(261000) > 0$, so by the intermediate value theorem the three eigenvalues of $S$ lie strictly in $(0, 36)$, $(36, 100000)$, and $(100000, 261000)$; hence $\sigma_3(S) < 36$.
-\item At $t_0 = 358^2 = 128164$, $p_G''(t_0) < 0$, $p_G'(t_0) > 0$, and $p_G(t_0) < 0$. Because $p_G''$ is linear with positive leading coefficient $6$, $p_G''(x) < 0$ on $[0, t_0]$, so $p_G'(x) \ge p_G'(t_0) > 0$ on $[0, t_0]$, hence $p_G(x) \le p_G(t_0) < 0$ on $[0, t_0]$. Thus all three eigenvalues of $G$ exceed $358^2$, so $\sigma_3(C) > 358$.
+\item $p_S(261000) > 0$, $p_S'(261000) > 0$, and $p_S''(261000) > 0$, so all eigenvalues of $S$ lie strictly below $261000$, hence $\sigma_1(S) < 261000$.
+\item $p_S(0) < 0$, $p_S(36) > 0$, $p_S(100000) < 0$, and $p_S(261000) > 0$, so the three eigenvalues of $S$ lie strictly in $(0, 36)$, $(36, 100000)$, and $(100000, 261000)$; hence $\sigma_3(S) < 36$.
+\item At $t_0 = 358^2 = 128164$, $p_G''(t_0) < 0$, $p_G'(t_0) > 0$, and $p_G(t_0) < 0$. Since $p_G''$ is linear with leading coefficient $6$, $p_G''(x) < 0$ on $[0, t_0]$, so $p_G'(x) \ge p_G'(t_0) > 0$ on $[0, t_0]$, hence $p_G(x) \le p_G(t_0) < 0$ on $[0, t_0]$. Thus all eigenvalues of $G$ exceed $358^2$, so $\sigma_3(C) > 358$.
 \end{enumerate}
-Combining these exact brackets gives $\sigma_3(C) > 358 > 36 > \sigma_3(S)$ and
-\[
-\sigma_3(C)^4 > 358^4 = 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 = 261000 \cdot 36^3 > \sigma_1(S)\,\sigma_3(S)^3.
-\]
+Combining these exact brackets gives $\sigma_3(C) > 358 > 36 > \sigma_3(S)$ and $\sigma_3(C)^4 > 358^4 = 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 = 261000 \cdot 36^3 > \sigma_1(S)\,\sigma_3(S)^3$.
 \end{proof}
 
-\section{Exact \texorpdfstring{$2 \times 2$}{2x2} Spectral-Projection Compression and Separation from \texorpdfstring{$H_p$}{Hp}}\label{sec:compression}
+\section{Exact Shifted-Index Threshold: Proof of \texorpdfstring{Theorem~\ref{thm:shifted}}{Theorem 1.3}}\label{sec:shifted}
 
-We first prove a sharp scalar lemma controlling the off-diagonal divided difference of $2 \times 2$ positive semidefinite matrices.
+\begin{proof}[Proof of Theorem~\ref{thm:shifted}]
+\emph{Part~(1): Unbounded blow-up for $j \ge 2$, $1 \le i \le 2j - 2$, and every fixed $n \ge \max(i, j)$.}
+Fix $j \ge 2$, $1 \le i \le 2j - 2$, $n \ge \max(i, j)$, and $p \in (0, 1)$. Set $k := \max(1, i - j + 1)$ and $m := j - 1 - k$. Because $i \le 2j - 2$, we have $1 \le k \le j - 1$, $m \ge 0$, and $d := m + 2k = j - 1 + k = \max(i, j) \le n$. For any $2 \times 2$ strictly positive-definite pair $(A_\varepsilon, B_\varepsilon)$ from Theorem~\ref{thm:main-ak4}(2) with $\sigma_2(C_p(A_\varepsilon, B_\varepsilon)) > \sigma_2(A_\varepsilon + B_\varepsilon)$, choose $M_{\mathrm{hi}} > \frac{1}{2}\max\{\sigma_1(A_\varepsilon + B_\varepsilon), \sigma_1(C_p(A_\varepsilon, B_\varepsilon))\}$ and $0 < \delta < \frac{1}{2}\min\{\sigma_2(A_\varepsilon + B_\varepsilon), \sigma_2(C_p(A_\varepsilon, B_\varepsilon))\}$, and form the block direct sum in $\M_n^+(\C)$:
+\[
+\widetilde{A} := M_{\mathrm{hi}} I_m \oplus \Biggl(\bigoplus_{r=1}^{k} A_\varepsilon\Biggr) \oplus \delta I_{n - d}, \qquad
+\widetilde{B} := M_{\mathrm{hi}} I_m \oplus \Biggl(\bigoplus_{r=1}^{k} B_\varepsilon\Biggr) \oplus \delta I_{n - d}.
+\]
+The ordered singular values of $\widetilde{A} + \widetilde{B}$ consist of $m$ copies of $2 M_{\mathrm{hi}}$, followed by $k$ copies of $\sigma_1(A_\varepsilon + B_\varepsilon)$, followed by $k$ copies of $\sigma_2(A_\varepsilon + B_\varepsilon)$, followed by $n - d$ copies of $2\delta$. Because $m + k = j - 1$ and $k \ge 1$, we have $\sigma_j(\widetilde{A} + \widetilde{B}) = \sigma_2(A_\varepsilon + B_\varepsilon)$. Likewise, $C_p(\widetilde{A}, \widetilde{B})$ has $m + 2k = d = \max(i, j) \ge i$ singular values at least as large as $\sigma_2(C_p(A_\varepsilon, B_\varepsilon))$, so
+\[
+\sigma_i\bigl(C_p(\widetilde{A}, \widetilde{B})\bigr) \ge \sigma_d\bigl(C_p(\widetilde{A}, \widetilde{B})\bigr) = \sigma_2\bigl(C_p(A_\varepsilon, B_\varepsilon)\bigr).
+\]
+Hence $\sigma_i(C_p(\widetilde{A}, \widetilde{B})) / \sigma_j(\widetilde{A} + \widetilde{B}) \ge \sigma_2(C_p(A_\varepsilon, B_\varepsilon)) / \sigma_2(A_\varepsilon + B_\varepsilon) \to +\infty$ by Theorem~\ref{thm:main-ak4}(2).
+
+\emph{Part~(2): Uniform upper bound for $j \ge 1$ and $i \ge 2j - 1$.}
+Fix $n \ge i \ge 2j - 1$, $p \in (0, 1)$, and $A, B \in \M_n^+(\C)$. The lower bound $K(i, j; p) \ge 1$ is immediate from $A = B = I_n$. For the upper bound, monotonicity of singular values and Weyl's inequality~\cite[Problem~III.6.5]{Bhatia1997} give
+\[
+\sigma_i\bigl(C_p(A, B)\bigr) \le \sigma_{2j-1}\bigl(A^p B^{1-p} + B^p A^{1-p}\bigr) \le \sigma_j(A^p B^{1-p}) + \sigma_j(B^p A^{1-p}).
+\]
+By Ando's matrix Young inequality for individual singular values~\cite{Ando1995},
+\[
+\sigma_j(A^p B^{1-p}) \le \lambda_j\bigl(p A + (1 - p) B\bigr), \qquad
+\sigma_j(B^p A^{1-p}) \le \lambda_j\bigl(p B + (1 - p) A\bigr).
+\]
+Since $A, B \ge 0$, both $p A + (1 - p) B$ and $p B + (1 - p) A$ are dominated in the L\"owner order by $\max(p, 1 - p)(A + B)$. By Weyl monotonicity, $\sigma_i(C_p(A, B)) \le 2\max(p, 1 - p)\,\sigma_j(A + B)$, valid for all $A, B \in \M_n^+(\C)$ (including when $\sigma_j(A + B) = 0$). At $p = 1/2$, $2\max(1/2, 1/2) = 1$, giving $K(i, j; 1/2) = 1$ (recovering the shifted midpoint bound from~\cite{BhatiaKittaneh1990}). At $j = 1$, Theorem~\ref{thm:exponent-phase}(1) gives $K(i, 1; p) = 1$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:shifted} settles the exact \emph{index threshold} $i = 2j - 1$ for boundedness across all $p \in (0, 1)$ and every fixed $n \ge \max(i, j)$. Determining the exact optimal constant $K(2j - 1, j; p) \in [1, 2\max(p, 1 - p)]$ for $p \ne 1/2$ and $j \ge 2$ (numerical optimization suggests $K(2j - 1, j; p) = 1$) remains open.
+\end{remark}
+
+\section{Sharp Dimension-2 Threshold for Eigenbasis Compression: Proof of \texorpdfstring{Theorem~\ref{thm:compression}}{Theorem 1.4}}\label{sec:compression}
+
+We first prove the off-diagonal fractional-power lemma for $\M_2^+(\C)$.
 
 \begin{lemma}[Off-diagonal fractional-power bound in $\M_2^+(\C)$]\label{lem:2x2-offdiag}
-Let $M = \begin{pmatrix} x & w \\ \bar{w} & y \end{pmatrix} \in \M_2^+(\C)$ have eigenvalues $m_1 \ge m_2 \ge 0$, and let $p \in (0, 1)$. Define the divided difference
+Let $M = \begin{pmatrix} x & w \\ \bar{w} & y \end{pmatrix} \in \M_2^+(\C)$ have eigenvalues $m_1 \ge m_2 \ge 0$, and let $p \in (0, 1)$. Define
 \[
 c_p(M) := \begin{cases}
 \dfrac{m_1^p - m_2^p}{m_1 - m_2}, & m_1 > m_2, \\[6pt]
@@ -473,77 +591,103 @@ c_p(M)\, |w|^{2(1-p)} \le y^{1-p}.
 \end{lemma}
 
 \begin{proof}
-Write $M = m_1 P_1 + m_2 P_2$ with orthogonal spectral projections $P_1 + P_2 = I_2$. If $m_1 = m_2$, then $M = m_1 I_2$, so $w = 0$ and all claims are immediate. Assume $m_1 > m_2$. From $P_1 = (M - m_2 I_2)/(m_1 - m_2)$ and $P_2 = (m_1 I_2 - M)/(m_1 - m_2)$, we get $M^p = m_1^p P_1 + m_2^p P_2 = c_p(M) M + \frac{m_1 m_2^p - m_2 m_1^p}{m_1 - m_2} I_2$, whose $(1, 2)$ entry is $c_p(M) w$. Since $M^p$ is PSD and $t \mapsto t^p$ is concave on $[0, \infty)$, Jensen's inequality on $(P_1)_{22} + (P_2)_{22} = 1$ gives $(M^p)_{22} = m_1^p (P_1)_{22} + m_2^p (P_2)_{22} \le (m_1 (P_1)_{22} + m_2 (P_2)_{22})^p = y^p$.
+Write $M = m_1 P_1 + m_2 P_2$ with orthogonal spectral projections $P_1 + P_2 = I_2$. If $m_1 = m_2$, then $M = m_1 I_2$, so $w = 0$ and all claims are immediate. Assume $m_1 > m_2$. Then $P_1 = (M - m_2 I_2)/(m_1 - m_2)$ and $P_2 = (m_1 I_2 - M)/(m_1 - m_2)$, so $M^p = c_p(M) M + \frac{m_1 m_2^p - m_2 m_1^p}{m_1 - m_2} I_2$, giving $(M^p)_{12} = c_p(M) w$. By concavity of $t \mapsto t^p$ and $(P_1)_{22} + (P_2)_{22} = 1$, Jensen's inequality gives $(M^p)_{22} \le y^p$.
 
-To prove~\eqref{eq:offdiag-key}, note that if $y = 0$ then $w = 0$ (since $M \ge 0$) and~\eqref{eq:offdiag-key} holds trivially. Assume $y > 0$. From $x + y = m_1 + m_2$ and $x y - |w|^2 = m_1 m_2$, we have
-\[
-|w|^2 = x y - m_1 m_2 = (m_1 + m_2 - y) y - m_1 m_2 = (m_1 - y)(y - m_2).
-\]
-Setting $s_1 = \sqrt{m_1}$ and $s_2 = \sqrt{m_2}$, direct expansion gives
+For~\eqref{eq:offdiag-key}, if $y = 0$ then $w = 0$ and the bound is trivial. Assume $y > 0$. From $x + y = m_1 + m_2$ and $x y - |w|^2 = m_1 m_2$, we have $|w|^2 = (m_1 - y)(y - m_2)$. Setting $s_1 = \sqrt{m_1}$ and $s_2 = \sqrt{m_2}$, direct expansion gives
 \[
 y (s_1 - s_2)^2 - (s_1^2 - y)(y - s_2^2) = (y - s_1 s_2)^2 \ge 0,
 \]
-and hence $|w|^2 / y \le (\sqrt{m_1} - \sqrt{m_2})^2$. Writing $r := \sqrt{m_2 / m_1} \in [0, 1)$, we obtain
+so $|w|^2 / y \le (\sqrt{m_1} - \sqrt{m_2})^2$. Writing $r := \sqrt{m_2 / m_1} \in [0, 1)$, we obtain
 \begin{align*}
 c_p(M) \left(\frac{|w|^2}{y}\right)^{1-p}
 &\le \frac{m_1^p - m_2^p}{m_1 - m_2}\, (\sqrt{m_1} - \sqrt{m_2})^{2(1-p)} \\
 &= \frac{1 - r^{2p}}{1 - r^2}\, (1 - r)^{2(1-p)}
 = \frac{(1 - r^{2p})(1 - r)^{1 - 2p}}{1 + r}.
 \end{align*}
-We verify that the right-hand side is at most $1$ for every $r \in [0, 1)$ and $p \in (0, 1)$:
-\begin{itemize}
-\item If $0 < p \le 1/2$, then $1 - 2p \ge 0$, so $1 - r^{2p} \le 1$ and $(1 - r)^{1 - 2p} \le 1$, giving $(1 - r^{2p})(1 - r)^{1 - 2p}/(1 + r) \le 1/(1 + r) \le 1$.
-\item If $1/2 < p < 1$, then $2p \in (1, 2)$, so $r^{2p} \ge r^2$ and hence $1 - r^{2p} \le 1 - r^2 = (1 - r)(1 + r)$. At the same time, $2p - 1 \in (0, 1)$ and $0 < 1 - r \le 1$ give $(1 - r)^{2p - 1} \ge 1 - r$. Dividing yields
+If $0 < p \le 1/2$, then $1 - 2p \ge 0$, so $(1 - r^{2p})(1 - r)^{1-2p}/(1 + r) \le 1/(1 + r) \le 1$. If $1/2 < p < 1$, then $2p \in (1, 2)$ implies $1 - r^{2p} \le 1 - r^2 = (1 - r)(1 + r)$, while $2p - 1 \in (0, 1)$ implies $(1 - r)^{2p - 1} \ge 1 - r$, so
 \[
 \frac{1 - r^{2p}}{(1 + r)(1 - r)^{2p - 1}} \le \frac{(1 - r)(1 + r)}{(1 + r)(1 - r)} = 1.
 \]
-\end{itemize}
-Multiplying both sides by $y^{1-p}$ proves~\eqref{eq:offdiag-key}.
+Multiplying by $y^{1-p}$ establishes~\eqref{eq:offdiag-key}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:compression}]
-\emph{Part~(1).} At $p \in \{0, 1\}$, under $X^0 = I_2$ we have $C_p(A, B) = A + B$ and $\langle C_p u_2, u_2 \rangle = \lambda_2(A + B)$ (under the support-projection convention $X^0 = P_{\operatorname{ran}(X)}$, the bound also follows immediately by taking $p \uparrow 1$ or $p \downarrow 0$ from the interior case below). Fix $p \in (0, 1)$. Passing to an orthonormal eigenbasis $\{u_1, u_2\}$ of $A + B$, we may assume $A + B = \diag(\lambda_1, \lambda_2)$ with $\lambda_1 \ge \lambda_2 \ge 0$, so
+\emph{Part~(1).} At $p \in \{0, 1\}$, under $X^0 = I_2$ we have $C_p(A, B) = A + B$ and $\langle C_p u_2, u_2 \rangle = \lambda_2(A + B)$ (under the support-projection convention, the bound follows by taking $p \uparrow 1$ or $p \downarrow 0$ from the interior case). Fix $p \in (0, 1)$. Passing to an orthonormal eigenbasis $\{u_1, u_2\}$ of $A + B$, assume $A + B = \diag(\lambda_1, \lambda_2)$ with $\lambda_1 \ge \lambda_2 \ge 0$, so
 \[
 A = \begin{pmatrix} x & w \\ \bar{w} & y \end{pmatrix}, \qquad
-B = \begin{pmatrix} u & -w \\ -\bar{w} & v \end{pmatrix},
+B = \begin{pmatrix} z & -w \\ -\bar{w} & v \end{pmatrix},
 \]
-with $x + u = \lambda_1$ and $y + v = \lambda_2$. By Lemma~\ref{lem:2x2-offdiag}, for every $s \in (0, 1)$ we have $(A^s)_{21} = c_s(A)\bar{w}$, $(B^s)_{12} = -c_s(B) w$, $(A^s)_{22} \in [0, y^s]$, and $(B^s)_{22} \in [0, v^s]$. Therefore the $(2, 2)$ entry of $C_p(A, B) = A^p B^{1-p} + B^p A^{1-p}$ is real and decomposes as
-\[
-\langle C_p(A, B) u_2, u_2 \rangle = D - E,
-\]
-where
+with $x + z = \lambda_1$ and $y + v = \lambda_2$. By Lemma~\ref{lem:2x2-offdiag}, for every $s \in (0, 1)$ we have $(A^s)_{21} = c_s(A)\bar{w}$, $(B^s)_{12} = -c_s(B) w$, $(A^s)_{22} \in [0, y^s]$, and $(B^s)_{22} \in [0, v^s]$. Thus $\langle C_p(A, B) u_2, u_2 \rangle = D - E \in \R$, where
 \begin{align*}
 D &:= (A^p)_{22}(B^{1-p})_{22} + (B^p)_{22}(A^{1-p})_{22} \ge 0, \\
 E &:= \bigl(c_p(A) c_{1-p}(B) + c_p(B) c_{1-p}(A)\bigr) |w|^2 \ge 0.
 \end{align*}
-For the diagonal term $D$, Lemma~\ref{lem:2x2-offdiag} and Young's inequality yield
-\[
-0 \le D \le y^p v^{1-p} + v^p y^{1-p} \le y + v = \lambda_2.
-\]
-For the off-diagonal term $E$, applying~\eqref{eq:offdiag-key} to $A$ with exponent $p$ and to $B$ with exponent $1 - p$ gives $c_p(A)|w|^{2(1-p)} \le y^{1-p}$ and $c_{1-p}(B)|w|^{2p} \le v^p$. Multiplying yields $c_p(A) c_{1-p}(B) |w|^2 \le y^{1-p} v^p$; symmetrically, $c_p(B) c_{1-p}(A) |w|^2 \le v^{1-p} y^p$. Adding gives
-\[
-0 \le E \le y^{1-p} v^p + v^{1-p} y^p \le y + v = \lambda_2.
-\]
-Since both $D$ and $E$ belong to $[0, \lambda_2]$, we conclude $-\lambda_2 \le D - E \le \lambda_2$, establishing~\eqref{eq:comp-2x2}.
+By Lemma~\ref{lem:2x2-offdiag} and Young's inequality, $0 \le D \le y^p v^{1-p} + v^p y^{1-p} \le y + v = \lambda_2$. Applying~\eqref{eq:offdiag-key} to $A$ with exponent $p$ and to $B$ with exponent $1 - p$ gives $c_p(A) c_{1-p}(B) |w|^2 \le y^{1-p} v^p$; symmetrically $c_p(B) c_{1-p}(A) |w|^2 \le v^{1-p} y^p$. Adding gives $0 \le E \le y^{1-p} v^p + v^{1-p} y^p \le y + v = \lambda_2$. Hence $-\lambda_2 \le D - E \le \lambda_2$.
 
-\emph{Part~(2).} Fix $n \ge 2$, $2 \le i \le n$, and $p \in (0, 1)$. For the rank-one pair $(A(a), B(c))$ of Lemma~\ref{lem:rank1} with $b = 1$ and $c = 1/\sqrt{2}$, we have $\sigma_2(H_p(A(a), B(c))) = 0$ while $\sigma_2(C_p(A(a), B(c))) > 0$. Perturbing to $A_\varepsilon = A(a) + \varepsilon I_2 \succ 0$ and $B_\varepsilon = B(c) + \varepsilon I_2 \succ 0$, continuity of singular values gives $\sigma_2(H_p(A_\varepsilon, B_\varepsilon)) \to 0$ as $\varepsilon \downarrow 0$ while $\sigma_2(C_p(A_\varepsilon, B_\varepsilon)) \to \sigma_2(C_p(A(a), B(c))) > 0$, so $\sigma_2(C_p(A_\varepsilon, B_\varepsilon)) / \sigma_2(H_p(A_\varepsilon, B_\varepsilon)) \to +\infty$ already for fixed $a > 1$ as $\varepsilon \downarrow 0$. Lifting by~\eqref{eq:lift} with $M_{\mathrm{hi}} > \frac{1}{2}\max\{\sigma_1(C_p), \sigma_1(H_p)\}$ and $0 < \delta < \frac{1}{2}\min\{\sigma_2(C_p), \sigma_2(H_p)\}$ places both $\sigma_2(C_p(A_\varepsilon, B_\varepsilon))$ and $\sigma_2(H_p(A_\varepsilon, B_\varepsilon))$ at index $i$ for every $2 \le i \le n$. On the pure-integer witness of Theorem~\ref{thm:main-ak4}(4) at $p = 1/2$, $H_{1/2}(A, B) = 2 A^{1/2} B^{1/2} = \begin{pmatrix} 4000 & 4800 \\ 24 & 34 \end{pmatrix}$ satisfies $\det(16 I_2 - H_{1/2}^T H_{1/2}) < 0$, certifying $\sigma_2(H_{1/2}) < 4$ and hence $\sigma_2(C_{1/2})/\sigma_2(H_{1/2}) > 1105/4 > 276$.
+\emph{Part~(2).} At $p = 1/2$, direct expansion gives $(A + B) - C_{1/2}(A, B) = (A^{1/2} - B^{1/2})^2 \ge 0$ and $(A + B) + C_{1/2}(A, B) = (A^{1/2} + B^{1/2})^2 \ge 0$ for all $A, B \in \M_n^+(\C)$, whence $|\langle C_{1/2}(A, B) x, x \rangle| \le \langle (A + B) x, x \rangle$ for every $x \in \C^n$.
+
+\emph{Part~(3).} Fix $p \in (0, 1) \setminus \{1/2\}$ and any $\rho > 1$ (e.g., $\rho = 4$). Since $C_{1-p}(A, B) = C_p(A, B)^*$ and $A_t, B_t, u_3$ below are real, $\langle C_{1-p} u_3, u_3 \rangle = \langle C_p u_3, u_3 \rangle$; hence assume $p \in (0, 1/2)$. For $t > 1$, set $\delta := t^{-1/2}$ and $r := \sqrt{1 - t^{-1}}$, and define the orthonormal pair in $\R^3$
+\[
+v_1 := \begin{pmatrix} \delta \\ r/\sqrt{2} \\ r/\sqrt{2} \end{pmatrix}, \qquad
+v_2 := \frac{1}{\sqrt{2}}\begin{pmatrix} -r \\ (\delta - 1)/\sqrt{2} \\ (\delta + 1)/\sqrt{2} \end{pmatrix},
+\]
+which satisfy $\|v_1\|_2 = \|v_2\|_2 = 1$ and $v_1^T v_2 = 0$. Define $A_t := \diag(0, \rho t, t)$ and $B_t := t\, v_1 v_1^T + v_2 v_2^T$. Writing $q := (1/\sqrt{2}, 1/\sqrt{2})^T$ and $M_0 := \diag(\rho, 1) + q q^T \succ 0$, the sum $S_t := A_t + B_t$ has $(1 + 2)$ block form
+\[
+S_t = \begin{pmatrix} s_{11} & b^T \\ b & S_{22} \end{pmatrix}
+= \begin{pmatrix} \frac{3}{2} + O(t^{-1}) & \sqrt{t}\, q^T + O(1) \\ \sqrt{t}\, q + O(1) & t\, M_0 + O(1) \end{pmatrix}.
+\]
+Because $S_{22} = t M_0 + O(1) \succeq c_0 t I_2$ ($c_0 > 0$) while $\lambda_3(S_t) \le e_1^T S_t e_1 = \frac{3}{2} + O(t^{-1})$, for large $t$ the smallest eigenvalue $\lambda_3(S_t)$ is simple and bounded above by $2$, while $\lambda_2(S_t) = \Theta(t)$. Writing the unit eigenvector $u_3 = (u_{3,1}, u_{3,\perp}^T)^T$ with $u_{3,1} > 0$, the lower block of $S_t u_3 = \lambda_3(S_t) u_3$ reads $(S_{22} - \lambda_3 I_2) u_{3,\perp} = -u_{3,1} b$, so
+\[
+u_{3,\perp} = -u_{3,1} (S_{22} - \lambda_3 I_2)^{-1} b = -u_{3,1}\bigl(t^{-1/2} M_0^{-1} q + O(t^{-1})\bigr).
+\]
+Normalization $\|u_3\|_2 = 1$ forces $u_{3,1} = 1 + O(t^{-1})$, and Sherman-Morrison on $M_0 = \diag(\rho, 1) + q q^T$ gives $M_0^{-1} q = \frac{\sqrt{2}}{3\rho + 1}(1, \rho)^T$ and $q^T M_0^{-1} q = \frac{\rho + 1}{3\rho + 1}$. Substituting into the first row of $S_t u_3 = \lambda_3 u_3$ yields
+\[
+\lambda_3(S_t) = s_{11} + b^T \frac{u_{3,\perp}}{u_{3,1}} = \frac{3}{2} - \frac{\rho + 1}{3\rho + 1} + O(t^{-1/2}) = \frac{7\rho + 1}{2(3\rho + 1)} + O(t^{-1/2}) > 0,
+\]
+and
+\[
+u_3 = \begin{pmatrix} 1 \\ -\frac{\sqrt{2}}{(3\rho + 1)\sqrt{t}} \\ -\frac{\sqrt{2}\,\rho}{(3\rho + 1)\sqrt{t}} \end{pmatrix} + O(t^{-1}).
+\]
+Now evaluate $u_3^T C_p(A_t, B_t) u_3 = u_3^T (A_t^p B_t^{1-p} + B_t^p A_t^{1-p}) u_3$ using $A_t^s = \diag(0, (\rho t)^s, t^s)$ and $B_t^s = t^s v_1 v_1^T + v_2 v_2^T$:
+\begin{itemize}
+\item From $t^{1-p}(u_3^T A_t^p v_1)(v_1^T u_3)$: $u_3^T A_t^p v_1 = O(t^{p - 1/2})$ and $v_1^T u_3 = O(t^{-1/2})$, so this term is $O(1)$.
+\item From $t^p(u_3^T v_1)(v_1^T A_t^{1-p} u_3)$: $t^p \cdot O(t^{-1/2}) \cdot O(t^{1/2 - p}) = O(1)$.
+\item From $(u_3^T A_t^p v_2)(v_2^T u_3)$: since $p < 1/2$, $u_3^T A_t^p v_2 = O(t^{p - 1/2}) = o(1)$.
+\item From $(u_3^T v_2)(v_2^T A_t^{1-p} u_3)$: we have $u_3^T v_2 = -\frac{1}{\sqrt{2}} + O(t^{-1/2})$ and $v_2 = (-\frac{1}{\sqrt{2}}, -\frac{1}{2}, \frac{1}{2})^T + O(t^{-1/2})$, while $A_t^{1-p} u_3 = t^{1/2 - p} \frac{\sqrt{2}}{3\rho + 1}(0, -\rho^{1-p}, -\rho)^T + O(t^{-p})$. Taking the inner product gives
+\[
+(u_3^T v_2)(v_2^T A_t^{1-p} u_3)
+= \left(-\frac{1}{\sqrt{2}}\right) \left(\frac{\rho^{1-p} - \rho}{\sqrt{2}(3\rho + 1)}\, t^{1/2 - p}\right) + O(1)
+= \frac{\rho - \rho^{1-p}}{2(3\rho + 1)}\, t^{1/2 - p} + O(1).
+\]
+\end{itemize}
+Dividing by $\lambda_3(S_t) = \frac{7\rho + 1}{2(3\rho + 1)} + O(t^{-1/2})$ establishes~\eqref{eq:comp-n3-asymp}. Since $\rho > 1$ and $p < 1/2$, we have $\rho - \rho^{1-p} > 0$, so the ratio diverges to $+\infty$ as $t \to +\infty$. Perturbing $(A_t, B_t)$ to $(A_t + \varepsilon I_3, B_t + \varepsilon I_3)$ ($\varepsilon \downarrow 0$) preserves simplicity of $\lambda_3$ and enters the strictly positive-definite cone; lifting via $M_{\mathrm{hi}} I_{j-3} \oplus (\cdot) \oplus \eta I_{n-j}$ with $2 M_{\mathrm{hi}} > \lambda_1(S_t + 2\varepsilon I_3)$ and $0 < 2\eta < \lambda_3(S_t + 2\varepsilon I_3)$ places $\lambda_3$ uniquely at index $j$ for every $n \ge 3$ and every $3 \le j \le n$.
+
+For the explicit rational witness $W_8$ at $n = 3$, $p = 1/4$, let $K_8$ be skew-symmetric with $(K_{12}, K_{13}, K_{23}) = (-3, 9/20, 133/20)$, let $U_8 = (I_3 - K_8)(I_3 + K_8)^{-1} \in SO(3, \Q)$ (printed in Appendix~\ref{app:witnesses}), and set $A = \diag(1, 4000^4, 2000^4)$, $B = U_8 \diag(1, 3000^4, 20^4) U_8^T$. With the exact rational unit-direction vector $\hat{u}_3 = (1,\; 24137231/(5 \cdot 10^{11}),\; -237572759/10^{12})^T \in \Q^3$, let $\hat{u}_0 := \hat{u}_3 / \|\hat{u}_3\|_2$, $\mu := \hat{u}_0^T S \hat{u}_0 \in \Q$, and $q_C := \hat{u}_0^T C_{1/4} \hat{u}_0 \in \Q$. Exact rational arithmetic (Section~\ref{sec:verify}) certifies: (i) cubic IVT on $S = A + B$ gives $\lambda_3(S) < 4 \cdot 10^6$ and $\lambda_2(S) > 10^{13}$; (ii) Rayleigh-Ritz gives $\lambda_3(S) \le \mu < 3{,}653{,}422$; (iii) writing $\theta = \angle(\hat{u}_0, u_3) \in [0, \pi/2]$ and $r = (S - \mu I_3) \hat{u}_0$, spectral expansion yields $\sin^2\theta \le \|r\|_2^2 / (\lambda_2(S) - \mu)^2 < \|r\|_2^2 / (10^{13} - \mu)^2$, while $\|\hat{u}_0 - u_3\|_2 = 2\sin(\theta/2) \le \sqrt{2}\sin\theta$ and $\|C_{1/4}\|_\infty \le \|S\|_\infty \le \Tr(S)$ give
+\[
+\bigl|\langle C_{1/4} u_3, u_3 \rangle - q_C\bigr|^2
+\le 4 \|C_{1/4}\|_\infty^2 \|\hat{u}_0 - u_3\|_2^2
+\le 8 (\Tr S)^2 \frac{\|r\|_2^2}{(10^{13} - \mu)^2} < 100{,}000^2;
+\]
+(iv) exact evaluation gives $-q_C > 11{,}624{,}421$. Hence $|\langle C_{1/4} u_3, u_3 \rangle| > 11{,}624{,}421 - 100{,}000 = 11{,}524{,}421 > 3 \cdot 3{,}653{,}422 > 3\,\lambda_3(S)$.
+
+\emph{Part~(4).} On the rank-one pair $(A(a), B(c))$ of Lemma~\ref{lem:rank1} with $b = 1$ and $c = 1/\sqrt{2}$, we have $\sigma_2(H_p) = 0$ while $\sigma_2(C_p) > 0$. Perturbing by $\varepsilon I_2$ ($\varepsilon \downarrow 0$) sends the ratio $\sigma_2(C_p) / \sigma_2(H_p)$ on $(A_\varepsilon, B_\varepsilon)$ to $+\infty$, and block lifting~\eqref{eq:lift} extends this to every $n \ge 2$ and $2 \le i \le n$. On $W_1$, $H_{1/2}(A, B) = \begin{pmatrix} 4000 & 4800 \\ 24 & 34 \end{pmatrix}$ satisfies $\det(16 I_2 - H_{1/2}^T H_{1/2}) < 0$, certifying $\sigma_2(H_{1/2}) < 4$ and $\sigma_2(C_{1/2})/\sigma_2(H_{1/2}) > 1105/4 > 276$.
 \end{proof}
 
 \section{Verification, Reproducibility, and Formalization Scope}\label{sec:verify}
 
-All finite rational witnesses, exact characteristic-polynomial certificates, and algebraic core lemmas are archived in the companion MIT-licensed repository:
+All finite rational witnesses, exact polynomial and Davis-Kahan certificates, and core integer algebraic identities are archived in the companion MIT-licensed repository:
 \begin{center}
 \url{https://github.com/lluiseriksson/audenaert-kittaneh-problem4-crossed-heinz}
 \end{center}
 The repository provides four independent verification layers:
 \begin{enumerate}
-\item \textbf{Zero-float exact rational verifier} (\texttt{verify/verify\_zero\_float.py}): audited by Python's \texttt{ast} module to contain $(0, 0, 0)$ float literals, \texttt{float()} calls, and floating-point imports. It verifies Sylvester positive definiteness, orthogonalities, exact power identities $(A^p)^q = A^r$ and $(B^p)^q = B^r$, all $2 \times 2$ quadratic certificates for $W_1, W_2, W_3, W_4$, the $3 \times 3$ cubic Sturm/IVT certificates for $W_5$, the all-dimension lift thresholds, and the $p > 1$ witnesses, printing \texttt{ZERO\_FLOAT\_ALL\_PASS}.
-\item \textbf{50-digit arbitrary-precision cross-check} (\texttt{verify/hp\_check.py}): evaluates all singular values, ordinary Heinz comparisons, universal geometric-mean bounds, $2 \times 2$ spectral-projection compressions, and the rank-one asymptotic formula~\eqref{eq:rank1-asymp} at $50$ decimal digits using \texttt{mpmath}, printing \texttt{HP\_ALL\_PASS}.
-\item \textbf{Adversarial pytest suite} (\texttt{tests/test\_verification.py}): runs under \texttt{pytest -W error} and includes negative controls verifying that tightened bounds, commuting pairs, ordinary Heinz sums, overclaimed $W_5$ thresholds, and non-positive-definite matrices are rejected.
+\item \textbf{Zero-float exact rational verifier} (\texttt{verify/verify\_zero\_float.py}): audited by Python's \texttt{ast} module to contain $(0, 0, 0)$ float literals, \texttt{float()} calls, and floating-point imports. It verifies Sylvester positive definiteness, orthogonalities, exact power identities, all quadratic certificates for $W_1$ through $W_4$, the cubic IVT certificates for $W_5$, the all-dimension lift brackets, the $p > 1$ witnesses $W_6, W_7$, and the cubic IVT plus Davis-Kahan certificate for $W_8$, printing \texttt{ZERO\_FLOAT\_ALL\_PASS}.
+\item \textbf{50-digit arbitrary-precision cross-check} (\texttt{verify/hp\_check.py}): verifies all singular values and compression ratios for $W_1$ through $W_5$ and $W_8$, the rank-one asymptotics~\eqref{eq:rank1-asymp}, the tilted-plane $j = 3$ limit at $p = 1/4$, and the $n = 3$ compression blow-up constant~\eqref{eq:comp-n3-asymp} at $50$ decimal digits using \texttt{mpmath}, printing \texttt{HP\_ALL\_PASS}.
+\item \textbf{Adversarial pytest suite} (\texttt{tests/test\_verification.py}): runs under \texttt{pytest -W error} with negative controls verifying that tightened bounds, commuting pairs, ordinary Heinz sums, overclaimed $W_5$/$W_8$ thresholds, and non-positive-definite matrices are rejected, plus automated digit-by-digit parity checks against \texttt{paper/main.tex}.
 \item \textbf{Lean~4.36.0 \texttt{Init}-only formalization:} the package in \texttt{lean/CrossedHeinz/} builds with the Lean option \texttt{-DwarningAsError=true} and contains zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}. As audited by \texttt{lean/AuditAxioms.lean}, every theorem depends only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$.
 \end{enumerate}
 
-Table~\ref{tab:lean-scope} states the exact correspondence between the theorems of this paper and the Lean~4.36.0 formalization, explicitly separating what is formally proved in Lean~4 from the analytic steps proved in Sections~\ref{sec:ak4} through~\ref{sec:compression}.
+Because the Lean package is \texttt{Init}-only (without Mathlib), it formalizes only integer/rational matrix certificates and core algebraic identities; all analytic arguments (real fractional powers, L\"owner-Heinz monotonicity, Ando's inequality, variational Lemma~\ref{lem:Kr-large}, continuity, spectral decompositions, and asymptotics) are proved analytically in Sections~\ref{sec:ak4} through~\ref{sec:compression}. Table~\ref{tab:lean-scope} records this exact division of scope.
 
 \begin{table}[ht]
 \centering
@@ -555,15 +699,13 @@ Table~\ref{tab:lean-scope} states the exact correspondence between the theorems 
 \toprule
 Paper Result & Lean~4 Declaration(s) & Formalized Scope vs.\ Analytic Scope \\
 \midrule
-Theorem~\ref{thm:main-ak4}(2,4) & \texttt{rank1\_det\_identity}, \texttt{U2\_orthogonal}, \texttt{W1\_sqrt\_identities}, \texttt{W1\_pd}, \texttt{W1\_exact\_matrices}, \texttt{W1\_sigma2\_certificate}, \texttt{W1\_gram\_and\_heinz\_certificate}, \texttt{W1\_all\_dim\_lift\_brackets} & Lean~4 certifies the exact $2 \times 2$ rank-one determinant identity and all pure-integer matrix, Sylvester PD, Gram/eigenvalue straddling, and lift-bracket inequalities for $W_1$. Continuous perturbation ($\varepsilon \downarrow 0$) and asymptotic limits ($a \to \infty$) are proved analytically in Section~\ref{sec:ak4}. \\
+Theorem~\ref{thm:main-ak4}(2,4) & \texttt{rank1\_det\_identity}, \texttt{U2\_orthogonal}, \texttt{W1\_sqrt\_identities}, \texttt{W1\_pd}, \texttt{W1\_exact\_matrices}, \texttt{W1\_sigma2\_certificate}, \texttt{W1\_gram\_and\_heinz\_certificate}, \texttt{W1\_all\_dim\_lift\_brackets} & Lean~4 certifies the $2 \times 2$ determinant identity and all integer matrix, Sylvester PD, characteristic-polynomial straddling, and lift-bracket inequalities for $W_1$. Perturbation ($\varepsilon \downarrow 0$) and asymptotics ($a \to \infty$) are proved in Section~\ref{sec:ak4}. \\
 \midrule
-Theorem~\ref{thm:main-ak4}(3) & \texttt{p\_gt\_1\_witnesses} & Lean~4 certifies the rational witnesses at $p = 3/2$ and $p = 2$. General $M^{p-1}$ blow-up for all $p > 1$ is proved analytically in Section~\ref{sec:ak4}. \\
+Theorem~\ref{thm:main-ak4}(3) & \texttt{p\_gt\_1\_witnesses} & Lean~4 certifies the rational witnesses at $p = 3/2$ and $p = 2$. General $M^{p-1}$ scaling for all $p > 1$ is proved in Section~\ref{sec:ak4}. \\
 \midrule
-Theorem~\ref{thm:shifted}(1) & \texttt{shifted\_index\_counting} & Lean~4 proves the exact direct-sum index arithmetic $2(j - 1) = 2j - 2$ and $(j - 1) + 1 = j$ for all $j \ge 2$. Weyl and Ando singular-value bounds in Part~(2) are proved analytically in Section~\ref{sec:shifted}. \\
+Theorem~\ref{thm:exponent-phase}(1,2,3) & \texttt{loewner\_young\_linear\_comb}, \texttt{j2\_rank1\_subtraction\_identity}, \texttt{W5\_U3\_so3}, \texttt{W5\_pow4\_separation} & Lean~4 certifies the linear-combination step of Lemma~\ref{lem:Kr-small}, the exact $v_A$-cancellation algebra of Lemma~\ref{lem:j2-universal}, $U_3 \in SO(3, \Q)$, and $358^4 > 261000 \cdot 36^3$. Operator inequalities, tilted-plane limits, and cubic IVT brackets (verified in $\Q$) are proved in Section~\ref{sec:exponents}. \\
 \midrule
-Theorem~\ref{thm:geom-mean}(1,2) & \texttt{loewner\_young\_linear\_comb}, \texttt{W5\_U3\_so3}, \texttt{W5\_pow4\_separation} & Lean~4 proves the scaled linear-combination core of Lemma~\ref{lem:Kr-small}, $U_3 \in SO(3, \Q)$, and the $W_5$ margin $358^4 > 261000 \cdot 36^3$. L\"owner-Heinz monotonicity, variational Lemma~\ref{lem:Kr-large}, and cubic IVT root brackets (verified in \texttt{verify\_zero\_float.py}) are proved in Section~\ref{sec:geom}. \\
-\midrule
-Theorem~\ref{thm:compression}(1,2) & \texttt{offdiag\_factor\_identity}, \texttt{schur\_am\_gm\_core}, \texttt{am\_gm\_int}, \texttt{compression\_sandwich}, \texttt{W1\_gram\_and\_heinz\_certificate} & Lean~4 proves the universal algebraic core identities of Lemma~\ref{lem:2x2-offdiag}, the sandwich step of~\eqref{eq:comp-2x2}, and the $W_1$ separation $\sigma_2(H_{1/2}) < 4 < 1105 < \sigma_2(C_{1/2})$. Real-power scalar bounds and continuity are proved in Section~\ref{sec:compression}. \\
+Theorem~\ref{thm:compression}(1,3,4) & \texttt{offdiag\_factor\_identity}, \texttt{schur\_am\_gm\_core}, \texttt{am\_gm\_int}, \texttt{compression\_sandwich}, \texttt{W8\_U8\_so3}, \texttt{W8\_compression\_margin}, \texttt{W1\_gram\_and\_heinz\_certificate} & Lean~4 certifies the algebraic core of Lemma~\ref{lem:2x2-offdiag}, the sandwich step of~\eqref{eq:comp-2x2}, $U_8 \in SO(3, \Q)$, the $W_8$ margin $11524421 > 3 \cdot 3653422$, and the $W_1$ Heinz separation. Real-power bounds, Davis-Kahan perturbation (verified in $\Q$), and $n \ge 3$ asymptotics are proved in Section~\ref{sec:compression}. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -571,17 +713,10 @@ Theorem~\ref{thm:compression}(1,2) & \texttt{offdiag\_factor\_identity}, \texttt
 \appendix
 \section{Self-Contained Exact Witness Parameters and Certified Margins}\label{app:witnesses}
 
-All rational witnesses below are constructed from exact rational orthogonal matrices and exact $q$-th power eigenvalues so that $A, B, A^p, A^{1-p}, B^p, B^{1-p}, C_p(A, B), H_p(A, B)$, and $A + B$ all have exact entries in $\Q$. Every certified rational bracket below is verified verbatim by \texttt{verify/verify\_zero\_float.py} (zero-float exact arithmetic over $\Q$) and cross-checked to $50$ decimal digits by \texttt{verify/hp\_check.py}.
+All rational witnesses below use exact rational orthogonal matrices and exact $q$-th power eigenvalues so that $A, B, A^p, A^{1-p}, B^p, B^{1-p}, C_p(A, B), H_p(A, B)$, and $A + B$ all lie in $\M_n(\Q)$. Every certified bracket is verified verbatim by \texttt{verify/verify\_zero\_float.py} (over $\Q$) and cross-checked to $50$ decimal digits by \texttt{verify/hp\_check.py}.
 
-\subsection{Family of \texorpdfstring{$2 \times 2$}{2x2} rational PD witnesses (\texorpdfstring{$W_1$}{W1} through \texorpdfstring{$W_4$}{W4})}
-Let $U_2 = \frac{1}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix} \in O(2, \Q)$. For $p = r/q \in (0, 1)$ and integers $a_1 > a_2 \ge 1$, $b_1 > b_2 \ge 1$, define
-\[
-A = \diag(a_1^q, a_2^q), \qquad
-B = U_2 \diag(b_1^q, b_2^q) U_2, \qquad
-A^p = \diag(a_1^r, a_2^r), \qquad
-B^p = U_2 \diag(b_1^r, b_2^r) U_2,
-\]
-and analogously $A^{1-p}, B^{1-p}$. For $W_1$ ($p = 1/2$, $(a_1, a_2; b_1, b_2) = (200, 1; 26, 1)$), all matrices are pure integer:
+\subsection{Family of \texorpdfstring{$2 \times 2$}{2x2} rational PD witnesses (\texorpdfstring{$W_1$}{W1} through \texorpdfstring{$W_4$}{W4}) and \texorpdfstring{$p > 1$}{p > 1} witnesses (\texorpdfstring{$W_6, W_7$}{W6, W7})}
+With $U_2 = \frac{1}{5}\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix} \in O(2, \Q)$ and $p = r/q \in (0, 1)$, set $A = \diag(a_1^q, a_2^q)$ and $B = U_2 \diag(b_1^q, b_2^q) U_2$. For $W_1$ ($p = 1/2$, $(200, 1; 26, 1)$), all matrices are pure integer:
 \begin{align*}
 A &= \begin{pmatrix} 40000 & 0 \\ 0 & 1 \end{pmatrix}, &
 B &= \begin{pmatrix} 244 & 324 \\ 324 & 433 \end{pmatrix}, &
@@ -590,38 +725,48 @@ B^{1/2} &= \begin{pmatrix} 10 & 12 \\ 12 & 17 \end{pmatrix}, &
 C_{1/2} &= \begin{pmatrix} 4000 & 2412 \\ 2412 & 34 \end{pmatrix}, &
 H_{1/2} &= \begin{pmatrix} 4000 & 4800 \\ 24 & 34 \end{pmatrix},
 \end{align*}
-and $A + B = \begin{pmatrix} 40244 & 324 \\ 324 & 434 \end{pmatrix}$.
-Table~\ref{tab:witnesses} summarizes all exact certified rational brackets and high-precision singular values for $W_1$ through $W_4$, together with the $3 \times 3$ Cayley witness $W_5$ ($p = 1/4$) and the $p > 1$ scalar witnesses.
+and $A + B = \begin{pmatrix} 40244 & 324 \\ 324 & 434 \end{pmatrix}$. Table~\ref{tab:witnesses} summarizes all certified witnesses $W_1$ through $W_8$.
 
 \begin{table}[ht]
 \centering
 \caption{Summary of exact rational positive-definite witnesses and certified brackets (verified in $\Q$ and at 50 digits).}
 \label{tab:witnesses}
 \renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4pt}
-\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\scriptsize
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-ID & $(n, i, p)$ & Parameters & $\sigma_i(C_p)$ Bracket & $\sigma_i(A + B)$ Bracket & $\sigma_i(C_p)$ & $\sigma_i(A + B)$ & Ratio \\
+ID & $(n,i,p)$ & Parameters & Certified LHS & Certified RHS & LHS (50d) & RHS (50d) & Ratio \\
 \midrule
-$W_1$ & $(2, 2, 1/2)$ & $(200, 1; 26, 1)$ & $(1105,\, 1106)$ & $(431,\, 432)$ & $1105.504283$ & $431.3632492$ & $2.5628$ \\
-$W_2$ & $(2, 2, 1/3)$ & $(50, 1; 2, 1)$ & $(19,\, 20)$ & $(6,\, 13/2)$ & $19.19130957$ & $6.479909681$ & $2.9617$ \\
-$W_3$ & $(2, 2, 1/4)$ & $(20, 1; 2, 1)$ & $(15,\, 16)$ & $(11,\, 12)$ & $15.69532908$ & $11.59967599$ & $1.3531$ \\
-$W_4$ & $(2, 2, 2/5)$ & $(10, 1; 2, 1)$ & $(164,\, 165)$ & $(21,\, 22)$ & $164.1059186$ & $21.83778564$ & $7.5148$ \\
-$W_5$ & $(3, 3, 1/4)$ & $(7, 20, 1; 20, 1, 7; U_3)$ & $> 358$ & $< 36$ & $358.4801003$ & $35.02001928$ & $10.236$ \\
-$W_6$ & $(1, 1, 3/2)$ & $a = 4, b = 1$ & $= 17/2$ & $= 5$ & $8.500000000$ & $5.000000000$ & $1.7000$ \\
-$W_7$ & $(1, 1, 2)$ & $a = 2, b = 1$ & $= 9/2$ & $= 3$ & $4.500000000$ & $3.000000000$ & $1.5000$ \\
+$W_1$ & $(2,2,1/2)$ & $(200,1;26,1)$ & $\sigma_2(C_p)\in(1105,1106)$ & $\sigma_2(S)\in(431,432)$ & $1105.504283$ & $431.3632492$ & $2.5628$ \\
+$W_2$ & $(2,2,1/3)$ & $(50,1;2,1)$ & $\sigma_2(C_p)\in(19,20)$ & $\sigma_2(S)\in(6,13/2)$ & $19.19130957$ & $6.479909681$ & $2.9617$ \\
+$W_3$ & $(2,2,1/4)$ & $(20,1;2,1)$ & $\sigma_2(C_p)\in(15,16)$ & $\sigma_2(S)\in(11,12)$ & $15.69532908$ & $11.59967599$ & $1.3531$ \\
+$W_4$ & $(2,2,2/5)$ & $(10,1;2,1)$ & $\sigma_2(C_p)\in(164,165)$ & $\sigma_2(S)\in(21,22)$ & $164.1059186$ & $21.83778564$ & $7.5148$ \\
+$W_5$ & $(3,3,1/4)$ & $(7,20,1;20,1,7;U_3)$ & $\sigma_3(C_p)>358$ & $\sigma_3(S)<36$ & $358.4801003$ & $35.02001928$ & $10.236$ \\
+$W_6$ & $(1,1,3/2)$ & $a=4,b=1$ & $\sigma_1(C_p)=17/2$ & $\sigma_1(S)=5$ & $8.500000000$ & $5.000000000$ & $1.7000$ \\
+$W_7$ & $(1,1,2)$ & $a=2,b=1$ & $\sigma_1(C_p)=9/2$ & $\sigma_1(S)=3$ & $4.500000000$ & $3.000000000$ & $1.5000$ \\
+$W_8$ & $(3,3,1/4)$ & $(1,4000,2000;1,3000,20;U_8)$ & $|\langle C_p u_3,u_3\rangle|>11524421$ & $\lambda_3(S)<3653422$ & $11624421.82$ & $3653421.343$ & $3.1818$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Explicit \texorpdfstring{$3 \times 3$}{3x3} Cayley witness (\texorpdfstring{$W_5$}{W5}, \texorpdfstring{$p = 1/4$}{p = 1/4})}
-With $U_3 = \frac{1}{225}\begin{pmatrix} 175 & 20 & -140 \\ -140 & -7 & -176 \\ -20 & 224 & 7 \end{pmatrix} \in SO(3, \Q)$ (satisfying $U_3^T U_3 = I_3$ and $\det U_3 = 1$), $A = \diag(7^4, 20^4, 1) = \diag(2401, 160000, 1)$, and $B = U_3 \diag(160000, 1, 2401) U_3^T$, the 50-digit singular values are
+\subsection{Explicit \texorpdfstring{$3 \times 3$}{3x3} Cayley witnesses (\texorpdfstring{$W_5$}{W5} and \texorpdfstring{$W_8$}{W8}, \texorpdfstring{$p = 1/4$}{p = 1/4})}
+For $W_5$, let $A = \diag(7^4, 20^4, 1)$ and $B = U_3 \diag(20^4, 1, 7^4) U_3^T$ with
+\[
+U_3 = \frac{1}{225}\begin{pmatrix} 175 & 20 & -140 \\ -140 & -7 & -176 \\ -20 & 224 & 7 \end{pmatrix} \in SO(3, \Q).
+\]
+The 50-digit singular values are
 \begin{align*}
-\sigma(C_{1/4}(A, B)) &= (199236.404793586,\; 4125.77323713091,\; 358.480100290085), \\
+\sigma\bigl(C_{1/4}(A, B)\bigr) &= (199236.404793586,\; 4125.77323713091,\; 358.480100290085), \\
 \sigma(A + B) &= (260456.062161237,\; 64312.9178194846,\; 35.0200192786411),
 \end{align*}
-giving $\sigma_3(C_{1/4}) / (\sigma_1(A + B)^{1/4}\sigma_3(A + B)^{3/4}) = 1.10228563887 > 1$ and certified exact fourth-power margin $358^4 = 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 = 261000 \cdot 36^3$, while the universal geometric-mean ceiling~\eqref{eq:geom-mean} holds with $\sigma_3(C_{1/4}) / \sqrt{\sigma_1(A + B)\sigma_3(A + B)} = 0.118696968395 < 1$.
+giving $\sigma_3(C_{1/4}) / (\sigma_1(A + B)^{1/4}\sigma_3(A + B)^{3/4}) = 1.10228563887 > 1$, the exact fourth-power margin $358^4 = 16{,}426{,}010{,}896 > 12{,}177{,}216{,}000 = 261000 \cdot 36^3$, and geometric-mean ratio $0.118696968395 < 1$.
+
+For $W_8$, $K_8$ has $(K_{12}, K_{13}, K_{23}) = (-3, 9/20, 133/20)$ and Cayley transform
+\[
+U_8 = \frac{1}{10885}\begin{pmatrix} 7204 & 3 & -8160 \\ -2397 & -10404 & -2120 \\ -7800 & 3200 & -6885 \end{pmatrix} \in SO(3, \Q),
+\]
+with $A = \diag(1^4, 4000^4, 2000^4)$ and $B = U_8 \diag(1^4, 3000^4, 20^4) U_8^T$. The 50-digit eigenvalues of $S = A + B$ are $\lambda(S) = (3.31677743835 \cdot 10^{14},\; 2.13222526717 \cdot 10^{13},\; 3653421.34348)$, and the exact eigenbasis compression is $\langle C_{1/4}(A, B) u_3, u_3 \rangle = -11624421.8212$, giving ratio $-3.18179063633$. The rational vector $\hat{u}_3 = (1,\; 24137231/(5 \cdot 10^{11}),\; -237572759/10^{12})^T$ yields exact Rayleigh upper bound $\lambda_3(S) \le \mu < 3{,}653{,}422$, exact gap $\lambda_2(S) > 10^{13}$, exact Davis-Kahan perturbation cap $< 100{,}000$, and certified lower bound $|\langle C_{1/4} u_3, u_3 \rangle| > 11{,}624{,}421 - 100{,}000 = 11{,}524{,}421 > 3 \cdot 3{,}653{,}422 > 3\,\lambda_3(S)$.
 
 \begin{thebibliography}{99}
 

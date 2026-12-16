@@ -109,3 +109,17 @@ def test_paper_constants_and_branding_parity():
     assert f"{int(r3['U1_U3_pow3']):,}".replace(",", "{,}") in tex
     r4 = zf.verify_shifted_and_p_gt_1()
     assert str(r4["lift_M_hi"]) in tex
+
+
+def test_W8_3x3_compression_witness_and_negative_control():
+    r8 = zf.verify_3x3_compression_witness_W8()
+    assert r8["abs_comp_lb"] == 11524421
+    assert r8["lam3_ub"] == 3653422
+    assert r8["ratio_lb_gt_3"] is True
+    # Adversarial negative control: true ratio is ~3.1818, so claiming > 4 * lam3_ub must fail
+    assert not (r8["abs_comp_lb"] > 4 * r8["lam3_ub"])
+    r8_hp = hp.check_3x3_compression_W8()
+    assert abs(float(r8_hp["ratio_u3"])) > 3.18
+    assert abs(float(r8_hp["ratio_u3"])) < 3.19
+    tex = (REPO_ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
+    assert "11524421" in tex and "3653422" in tex and "10885" in tex

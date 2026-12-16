@@ -456,17 +456,110 @@ def audit_ast_zero_float(path):
     return (float_literals, float_calls, forbidden_imports)
 
 
+
+
+def mat_vec_mul(X, v):
+    return [sum(X[i][j] * v[j] for j in range(len(v))) for i in range(len(X))]
+
+
+def vec_dot(u, v):
+    return sum(a * b for a, b in zip(u, v))
+
+
+def verify_3x3_compression_witness_W8():
+    """Exact rational Q certificate for W8 (n=3, p=1/4): |<C_{1/4} u_3, u_3>| > 3 * lambda_3(A + B)."""
+    U8 = cayley_so3(Fraction(-3, 1), Fraction(9, 20), Fraction(133, 20))
+    I3 = mat_diag([1, 1, 1])
+    assert mat_mul(mat_T(U8), U8) == I3, "U8 not orthogonal"
+    assert det3(U8) == Fraction(1), "det(U8) != 1"
+
+    ab = [1, 4000, 2000]
+    bb = [1, 3000, 20]
+    A = mat_diag([x ** 4 for x in ab])
+    Ap = mat_diag(ab)
+    A1p = mat_diag([x ** 3 for x in ab])
+    assert mat_mul(Ap, A1p) == A
+
+    def conj3(vec):
+        return mat_mul(mat_mul(U8, mat_diag(vec)), mat_T(U8))
+
+    B = conj3([x ** 4 for x in bb])
+    Bp = conj3(bb)
+    B1p = conj3([x ** 3 for x in bb])
+    assert mat_mul(Bp, B1p) == B
+    assert mat_mul(mat_mul(Bp, Bp), mat_mul(Bp, Bp)) == B
+
+    assert_symmetric_pd(A, "W8 A")
+    assert_symmetric_pd(B, "W8 B")
+    assert_symmetric_pd(Ap, "W8 A^{1/4}")
+    assert_symmetric_pd(Bp, "W8 B^{1/4}")
+
+    S = mat_add(A, B)
+    Cp = mat_add(mat_mul(Ap, B1p), mat_mul(Bp, A1p))
+
+    # Certify via cubic IVT that S has one eigenvalue in (0, 4*10^6) and two eigenvalues > 10^13
+    cS = charpoly3_coeffs(S)
+    assert eval_charpoly3(cS, Fraction(0)) < 0
+    assert eval_charpoly3(cS, Fraction(4000000)) > 0
+    assert eval_charpoly3(cS, Fraction(10**13)) > 0
+    assert eval_charpoly3(cS, Fraction(5 * 10**13)) < 0
+    assert eval_charpoly3(cS, Fraction(4 * 10**14)) > 0
+    # Wait: check sign pattern (0 -> -, 4e6 -> +, 1e13 -> +, 5e13 -> -, 4e14 -> +) =>
+    # 1 root in (0, 4e6), 1 root in (1e13, 5e13), 1 root in (5e13, 4e14), hence lambda_2(S) > 10^13!
+
+    u_hat = [
+        Fraction(1, 1),
+        Fraction(24137231, 500000000000),
+        Fraction(-237572759, 1000000000000),
+    ]
+    uu = vec_dot(u_hat, u_hat)
+    Su = mat_vec_mul(S, u_hat)
+    mu = vec_dot(u_hat, Su) / uu
+    # By Rayleigh-Ritz, lambda_3(S) <= mu
+    assert mu < Fraction(3653422), f"mu too large: {mu}"
+    assert mu > Fraction(3653421), f"mu too small: {mu}"
+
+    # Residual r = (S - mu I) u_hat and exact Davis-Kahan perturbation bound
+    r = [Su[i] - mu * u_hat[i] for i in range(3)]
+    r_norm2 = vec_dot(r, r) / uu
+    TrS = S[0][0] + S[1][1] + S[2][2]
+    gap = Fraction(10**13) - mu
+    assert gap > 0
+    # ||C||_inf <= ||S||_inf <= Tr(S), ||u_hat_0 - u_3||_2 <= sqrt(2) sin(theta),
+    # sin^2(theta) <= r_norm2 / gap^2 => |<C u_3, u_3> - qC|^2 <= 8 * Tr(S)^2 * r_norm2 / gap^2
+    err_sq = Fraction(8) * TrS * TrS * r_norm2 / (gap * gap)
+    err_cap = Fraction(100000)
+    assert err_sq < err_cap * err_cap, "Davis-Kahan error cap failed"
+
+    Cu = mat_vec_mul(Cp, u_hat)
+    qC = vec_dot(u_hat, Cu) / uu
+    assert -qC > Fraction(11624421), f"-qC too small: {-qC}"
+    certified_abs_comp_lb = Fraction(11624421) - err_cap
+    assert certified_abs_comp_lb == Fraction(11524421)
+    assert certified_abs_comp_lb > Fraction(3) * Fraction(3653422)
+
+    return {
+        "U8_denom": 10885,
+        "lam3_ub": 3653422,
+        "abs_comp_lb": 11524421,
+        "err_cap": 100000,
+        "ratio_lb_gt_3": True,
+    }
+
+
 def main():
     ast_tuple = audit_ast_zero_float(__file__)
     assert ast_tuple == (0, 0, 0), f"AST audit failed: {ast_tuple}"
     r2 = verify_all_2x2_witnesses()
     r3 = verify_3x3_cayley_witness()
     r4 = verify_shifted_and_p_gt_1()
+    r8 = verify_3x3_compression_witness_W8()
     summary = {
         "ast_audit": list(ast_tuple),
         "witnesses_2x2": r2,
         "witness_3x3": r3,
         "shifted_and_p_gt_1": r4,
+        "witness_3x3_W8": r8,
         "status": "ZERO_FLOAT_ALL_PASS",
     }
     print(json.dumps(summary, indent=2))
