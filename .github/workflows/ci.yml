@@ -1,0 +1,71 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip mpmath pytest
+      - name: Layer 1 - Zero-float exact rational verifier
+        run: python verify/verify_zero_float.py
+      - name: Layer 2 - 50-digit arbitrary-precision cross-check
+        run: PYTHONPATH=verify python verify/hp_check.py
+      - name: Layer 3 - Adversarial pytest suite and paper parity
+        run: pytest -W error -v tests/test_verification.py
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 Init-only formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > audit_axioms.out
+          cat audit_axioms.out
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          lean_files = list(pathlib.Path(".").rglob("*.lean"))
+          lean_files = [p for p in lean_files if ".lake" not in p.parts]
+          forbidden = re.compile(r"\b(sorry|admit|native_decide)\b")
+          for p in lean_files:
+              txt = p.read_text(encoding="utf-8")
+              if forbidden.search(txt):
+                  print(f"FORBIDDEN TOKEN in {p}", file=sys.stderr)
+                  sys.exit(1)
+
+          out = pathlib.Path("audit_axioms.out").read_text(encoding="utf-8")
+          allowed = {"propext", "Quot.sound"}
+          count = 0
+          for line in out.splitlines():
+              m = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", line.strip())
+              if m:
+                  count += 1
+                  name, ax_str = m.group(1), m.group(2).strip()
+                  axioms = {a.strip() for a in ax_str.split(",") if a.strip()}
+                  extra = axioms - allowed
+                  if extra:
+                      print(f"DISALLOWED AXIOMS for {name}: {extra}", file=sys.stderr)
+                      sys.exit(1)
+              elif "does not depend on any axioms" in line:
+                  count += 1
+          if count < 17:
+              print(f"Expected >= 17 audited declarations, found {count}", file=sys.stderr)
+              sys.exit(1)
+          print(f"LEAN_AUDIT_PASS ({count} declarations, axioms <= {{propext, Quot.sound}})")
+          PY
